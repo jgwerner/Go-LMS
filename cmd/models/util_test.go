@@ -5,29 +5,52 @@ import (
 	"go-lms-of-pupilfirst/cmd/models"
 	"go-lms-of-pupilfirst/configs"
 	"go-lms-of-pupilfirst/pkg/database"
-	"log"
 
 	"github.com/jinzhu/gorm"
 	"github.com/jinzhu/gorm/dialects/postgres"
 	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/gomega"
 	"github.com/pborman/uuid"
+	"github.com/pkg/errors"
 	"golang.org/x/crypto/bcrypt"
 )
 
-var _ = Describe("Util", func() {
+var _ = Describe("Utils testing", func() {
+	Describe("Connecting into db", func() {
+		Context("Connecting into db", func() {
+			It("Should have pointer instance", func() {
+				_, err := ConnectToTestDatabase()
+				if err != nil {
+					e := errors.Wrapf(err, "Connecting to the test database")
+					Fail(e.Error())
+				}
+			})
+		})
+	})
 
+	Describe("User model", func() {
+		Context("Creating user", func() {
+			It("Should return model", func() {
+				var user models.User = CreateUser()
+				Expect(user.Email).To(Equal("test1@gmail.com"))
+			})
+		})
+	})
 })
 
 // ConnectToTestDatabase connects to a test db (defined in .env)
-func ConnectToTestDatabase() *gorm.DB {
+func ConnectToTestDatabase() (*gorm.DB, error) {
 	dbConfig, err := configs.LoadConfig()
 	if err != nil {
-		log.Printf("main : Error loading database configuration %+v", err)
+		return nil, errors.Wrapf(err, "Error loading database configuration")
 	}
 	dbConfig.Storage.Database = "go_lms_test"
 	db, err := database.Initialize(dbConfig.Storage)
+	if err != nil {
+		return nil, err
+	}
 	models.SetRepoDB(db)
-	return db
+	return db, nil
 }
 
 // CreateUser creates a user mock for testing
@@ -46,7 +69,8 @@ func CreateUser() models.User {
 		About:        "About User",
 	}
 	if err := user.Create(); err != nil {
-		Fail("Couldn't create user")
+		errWrapped := errors.Wrapf(err, "Creating user")
+		Fail(errWrapped.Error())
 	}
 	return user
 }
