@@ -1,24 +1,3 @@
---
--- PostgreSQL database dump
---
-
--- Dumped from database version 12.3
--- Dumped by pg_dump version 12.3
-
-SET statement_timeout = 0;
-SET lock_timeout = 0;
-SET idle_in_transaction_session_timeout = 0;
-SET client_encoding = 'UTF8';
-SET standard_conforming_strings = on;
-SELECT pg_catalog.set_config('search_path', '', false);
-SET check_function_bodies = false;
-SET xmloption = content;
-SET client_min_messages = warning;
-SET row_security = off;
-
---
--- Name: citext; Type: EXTENSION; Schema: -; Owner: -
---
 
 CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public;
 
@@ -63,7 +42,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: active_admin_comments; Type: TABLE; Schema: public; Owner: mac
+-- Name: active_admin_comments; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.active_admin_comments (
@@ -79,10 +58,10 @@ CREATE TABLE public.active_admin_comments (
 );
 
 
-ALTER TABLE public.active_admin_comments OWNER TO mac;
+ALTER TABLE public.active_admin_comments OWNER TO postgres;
 
 --
--- Name: active_admin_comments_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: active_admin_comments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.active_admin_comments_id_seq
@@ -94,17 +73,17 @@ CREATE SEQUENCE public.active_admin_comments_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.active_admin_comments_id_seq OWNER TO mac;
+ALTER TABLE public.active_admin_comments_id_seq OWNER TO postgres;
 
 --
--- Name: active_admin_comments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: active_admin_comments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.active_admin_comments_id_seq OWNED BY public.active_admin_comments.id;
 
 
 --
--- Name: active_storage_attachments; Type: TABLE; Schema: public; Owner: mac
+-- Name: active_storage_attachments; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.active_storage_attachments (
@@ -117,10 +96,10 @@ CREATE TABLE public.active_storage_attachments (
 );
 
 
-ALTER TABLE public.active_storage_attachments OWNER TO mac;
+ALTER TABLE public.active_storage_attachments OWNER TO postgres;
 
 --
--- Name: active_storage_attachments_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: active_storage_attachments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.active_storage_attachments_id_seq
@@ -131,17 +110,17 @@ CREATE SEQUENCE public.active_storage_attachments_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.active_storage_attachments_id_seq OWNER TO mac;
+ALTER TABLE public.active_storage_attachments_id_seq OWNER TO postgres;
 
 --
--- Name: active_storage_attachments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: active_storage_attachments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.active_storage_attachments_id_seq OWNED BY public.active_storage_attachments.id;
 
 
 --
--- Name: active_storage_blobs; Type: TABLE; Schema: public; Owner: mac
+-- Name: active_storage_blobs; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.active_storage_blobs (
@@ -156,10 +135,10 @@ CREATE TABLE public.active_storage_blobs (
 );
 
 
-ALTER TABLE public.active_storage_blobs OWNER TO mac;
+ALTER TABLE public.active_storage_blobs OWNER TO postgres;
 
 --
--- Name: active_storage_blobs_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: active_storage_blobs_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.active_storage_blobs_id_seq
@@ -170,17 +149,17 @@ CREATE SEQUENCE public.active_storage_blobs_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.active_storage_blobs_id_seq OWNER TO mac;
+ALTER TABLE public.active_storage_blobs_id_seq OWNER TO postgres;
 
 --
--- Name: active_storage_blobs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: active_storage_blobs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.active_storage_blobs_id_seq OWNED BY public.active_storage_blobs.id;
 
 
 --
--- Name: admin_users; Type: TABLE; Schema: public; Owner: mac
+-- Name: admin_users; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.admin_users (
@@ -194,10 +173,10 @@ CREATE TABLE public.admin_users (
 );
 
 
-ALTER TABLE public.admin_users OWNER TO mac;
+ALTER TABLE public.admin_users OWNER TO postgres;
 
 --
--- Name: admin_users_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: admin_users_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.admin_users_id_seq
@@ -209,17 +188,17 @@ CREATE SEQUENCE public.admin_users_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.admin_users_id_seq OWNER TO mac;
+ALTER TABLE public.admin_users_id_seq OWNER TO postgres;
 
 --
--- Name: admin_users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: admin_users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.admin_users_id_seq OWNED BY public.admin_users.id;
 
 
 --
--- Name: ahoy_events; Type: TABLE; Schema: public; Owner: mac
+-- Name: ahoy_events; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.ahoy_events (
@@ -233,10 +212,10 @@ CREATE TABLE public.ahoy_events (
 );
 
 
-ALTER TABLE public.ahoy_events OWNER TO mac;
+ALTER TABLE public.ahoy_events OWNER TO postgres;
 
 --
--- Name: answer_options; Type: TABLE; Schema: public; Owner: mac
+-- Name: answer_options; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.answer_options (
@@ -249,10 +228,10 @@ CREATE TABLE public.answer_options (
 );
 
 
-ALTER TABLE public.answer_options OWNER TO mac;
+ALTER TABLE public.answer_options OWNER TO postgres;
 
 --
--- Name: answer_options_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: answer_options_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.answer_options_id_seq
@@ -263,17 +242,17 @@ CREATE SEQUENCE public.answer_options_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.answer_options_id_seq OWNER TO mac;
+ALTER TABLE public.answer_options_id_seq OWNER TO postgres;
 
 --
--- Name: answer_options_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: answer_options_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.answer_options_id_seq OWNED BY public.answer_options.id;
 
 
 --
--- Name: applicants; Type: TABLE; Schema: public; Owner: mac
+-- Name: applicants; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.applicants (
@@ -288,10 +267,10 @@ CREATE TABLE public.applicants (
 );
 
 
-ALTER TABLE public.applicants OWNER TO mac;
+ALTER TABLE public.applicants OWNER TO postgres;
 
 --
--- Name: applicants_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: applicants_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.applicants_id_seq
@@ -302,17 +281,17 @@ CREATE SEQUENCE public.applicants_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.applicants_id_seq OWNER TO mac;
+ALTER TABLE public.applicants_id_seq OWNER TO postgres;
 
 --
--- Name: applicants_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: applicants_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.applicants_id_seq OWNED BY public.applicants.id;
 
 
 --
--- Name: ar_internal_metadata; Type: TABLE; Schema: public; Owner: mac
+-- Name: ar_internal_metadata; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.ar_internal_metadata (
@@ -323,10 +302,10 @@ CREATE TABLE public.ar_internal_metadata (
 );
 
 
-ALTER TABLE public.ar_internal_metadata OWNER TO mac;
+ALTER TABLE public.ar_internal_metadata OWNER TO postgres;
 
 --
--- Name: bounce_reports; Type: TABLE; Schema: public; Owner: mac
+-- Name: bounce_reports; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.bounce_reports (
@@ -338,10 +317,10 @@ CREATE TABLE public.bounce_reports (
 );
 
 
-ALTER TABLE public.bounce_reports OWNER TO mac;
+ALTER TABLE public.bounce_reports OWNER TO postgres;
 
 --
--- Name: bounce_reports_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: bounce_reports_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.bounce_reports_id_seq
@@ -352,17 +331,17 @@ CREATE SEQUENCE public.bounce_reports_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.bounce_reports_id_seq OWNER TO mac;
+ALTER TABLE public.bounce_reports_id_seq OWNER TO postgres;
 
 --
--- Name: bounce_reports_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: bounce_reports_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.bounce_reports_id_seq OWNED BY public.bounce_reports.id;
 
 
 --
--- Name: certificates; Type: TABLE; Schema: public; Owner: mac
+-- Name: certificates; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.certificates (
@@ -379,10 +358,10 @@ CREATE TABLE public.certificates (
 );
 
 
-ALTER TABLE public.certificates OWNER TO mac;
+ALTER TABLE public.certificates OWNER TO postgres;
 
 --
--- Name: certificates_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: certificates_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.certificates_id_seq
@@ -393,17 +372,17 @@ CREATE SEQUENCE public.certificates_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.certificates_id_seq OWNER TO mac;
+ALTER TABLE public.certificates_id_seq OWNER TO postgres;
 
 --
--- Name: certificates_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: certificates_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.certificates_id_seq OWNED BY public.certificates.id;
 
 
 --
--- Name: coach_notes; Type: TABLE; Schema: public; Owner: mac
+-- Name: coach_notes; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.coach_notes (
@@ -417,10 +396,10 @@ CREATE TABLE public.coach_notes (
 );
 
 
-ALTER TABLE public.coach_notes OWNER TO mac;
+ALTER TABLE public.coach_notes OWNER TO postgres;
 
 --
--- Name: coach_notes_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: coach_notes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.coach_notes_id_seq
@@ -431,17 +410,17 @@ CREATE SEQUENCE public.coach_notes_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.coach_notes_id_seq OWNER TO mac;
+ALTER TABLE public.coach_notes_id_seq OWNER TO postgres;
 
 --
--- Name: coach_notes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: coach_notes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.coach_notes_id_seq OWNED BY public.coach_notes.id;
 
 
 --
--- Name: colleges; Type: TABLE; Schema: public; Owner: mac
+-- Name: colleges; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.colleges (
@@ -457,10 +436,10 @@ CREATE TABLE public.colleges (
 );
 
 
-ALTER TABLE public.colleges OWNER TO mac;
+ALTER TABLE public.colleges OWNER TO postgres;
 
 --
--- Name: colleges_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: colleges_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.colleges_id_seq
@@ -472,17 +451,17 @@ CREATE SEQUENCE public.colleges_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.colleges_id_seq OWNER TO mac;
+ALTER TABLE public.colleges_id_seq OWNER TO postgres;
 
 --
--- Name: colleges_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: colleges_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.colleges_id_seq OWNED BY public.colleges.id;
 
 
 --
--- Name: communities; Type: TABLE; Schema: public; Owner: mac
+-- Name: communities; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.communities (
@@ -495,10 +474,10 @@ CREATE TABLE public.communities (
 );
 
 
-ALTER TABLE public.communities OWNER TO mac;
+ALTER TABLE public.communities OWNER TO postgres;
 
 --
--- Name: communities_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: communities_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.communities_id_seq
@@ -509,17 +488,17 @@ CREATE SEQUENCE public.communities_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.communities_id_seq OWNER TO mac;
+ALTER TABLE public.communities_id_seq OWNER TO postgres;
 
 --
--- Name: communities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: communities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.communities_id_seq OWNED BY public.communities.id;
 
 
 --
--- Name: community_course_connections; Type: TABLE; Schema: public; Owner: mac
+-- Name: community_course_connections; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.community_course_connections (
@@ -529,10 +508,10 @@ CREATE TABLE public.community_course_connections (
 );
 
 
-ALTER TABLE public.community_course_connections OWNER TO mac;
+ALTER TABLE public.community_course_connections OWNER TO postgres;
 
 --
--- Name: community_course_connections_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: community_course_connections_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.community_course_connections_id_seq
@@ -543,17 +522,17 @@ CREATE SEQUENCE public.community_course_connections_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.community_course_connections_id_seq OWNER TO mac;
+ALTER TABLE public.community_course_connections_id_seq OWNER TO postgres;
 
 --
--- Name: community_course_connections_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: community_course_connections_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.community_course_connections_id_seq OWNED BY public.community_course_connections.id;
 
 
 --
--- Name: connect_requests; Type: TABLE; Schema: public; Owner: mac
+-- Name: connect_requests; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.connect_requests (
@@ -574,10 +553,10 @@ CREATE TABLE public.connect_requests (
 );
 
 
-ALTER TABLE public.connect_requests OWNER TO mac;
+ALTER TABLE public.connect_requests OWNER TO postgres;
 
 --
--- Name: connect_requests_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: connect_requests_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.connect_requests_id_seq
@@ -589,17 +568,17 @@ CREATE SEQUENCE public.connect_requests_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.connect_requests_id_seq OWNER TO mac;
+ALTER TABLE public.connect_requests_id_seq OWNER TO postgres;
 
 --
--- Name: connect_requests_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: connect_requests_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.connect_requests_id_seq OWNED BY public.connect_requests.id;
 
 
 --
--- Name: connect_slots; Type: TABLE; Schema: public; Owner: mac
+-- Name: connect_slots; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.connect_slots (
@@ -611,10 +590,10 @@ CREATE TABLE public.connect_slots (
 );
 
 
-ALTER TABLE public.connect_slots OWNER TO mac;
+ALTER TABLE public.connect_slots OWNER TO postgres;
 
 --
--- Name: connect_slots_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: connect_slots_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.connect_slots_id_seq
@@ -626,17 +605,17 @@ CREATE SEQUENCE public.connect_slots_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.connect_slots_id_seq OWNER TO mac;
+ALTER TABLE public.connect_slots_id_seq OWNER TO postgres;
 
 --
--- Name: connect_slots_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: connect_slots_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.connect_slots_id_seq OWNED BY public.connect_slots.id;
 
 
 --
--- Name: content_blocks; Type: TABLE; Schema: public; Owner: mac
+-- Name: content_blocks; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.content_blocks (
@@ -650,10 +629,10 @@ CREATE TABLE public.content_blocks (
 );
 
 
-ALTER TABLE public.content_blocks OWNER TO mac;
+ALTER TABLE public.content_blocks OWNER TO postgres;
 
 --
--- Name: content_blocks_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: content_blocks_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.content_blocks_id_seq
@@ -664,17 +643,17 @@ CREATE SEQUENCE public.content_blocks_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.content_blocks_id_seq OWNER TO mac;
+ALTER TABLE public.content_blocks_id_seq OWNER TO postgres;
 
 --
--- Name: content_blocks_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: content_blocks_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.content_blocks_id_seq OWNED BY public.content_blocks.id;
 
 
 --
--- Name: course_authors; Type: TABLE; Schema: public; Owner: mac
+-- Name: course_authors; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.course_authors (
@@ -687,10 +666,10 @@ CREATE TABLE public.course_authors (
 );
 
 
-ALTER TABLE public.course_authors OWNER TO mac;
+ALTER TABLE public.course_authors OWNER TO postgres;
 
 --
--- Name: course_authors_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: course_authors_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.course_authors_id_seq
@@ -701,17 +680,17 @@ CREATE SEQUENCE public.course_authors_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.course_authors_id_seq OWNER TO mac;
+ALTER TABLE public.course_authors_id_seq OWNER TO postgres;
 
 --
--- Name: course_authors_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: course_authors_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.course_authors_id_seq OWNED BY public.course_authors.id;
 
 
 --
--- Name: course_exports; Type: TABLE; Schema: public; Owner: mac
+-- Name: course_exports; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.course_exports (
@@ -726,10 +705,10 @@ CREATE TABLE public.course_exports (
 );
 
 
-ALTER TABLE public.course_exports OWNER TO mac;
+ALTER TABLE public.course_exports OWNER TO postgres;
 
 --
--- Name: course_exports_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: course_exports_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.course_exports_id_seq
@@ -740,17 +719,17 @@ CREATE SEQUENCE public.course_exports_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.course_exports_id_seq OWNER TO mac;
+ALTER TABLE public.course_exports_id_seq OWNER TO postgres;
 
 --
--- Name: course_exports_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: course_exports_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.course_exports_id_seq OWNED BY public.course_exports.id;
 
 
 --
--- Name: courses; Type: TABLE; Schema: public; Owner: mac
+-- Name: courses; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.courses (
@@ -771,10 +750,10 @@ CREATE TABLE public.courses (
 );
 
 
-ALTER TABLE public.courses OWNER TO mac;
+ALTER TABLE public.courses OWNER TO postgres;
 
 --
--- Name: courses_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: courses_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.courses_id_seq
@@ -785,17 +764,17 @@ CREATE SEQUENCE public.courses_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.courses_id_seq OWNER TO mac;
+ALTER TABLE public.courses_id_seq OWNER TO postgres;
 
 --
--- Name: courses_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: courses_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.courses_id_seq OWNED BY public.courses.id;
 
 
 --
--- Name: data_migrations; Type: TABLE; Schema: public; Owner: mac
+-- Name: data_migrations; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.data_migrations (
@@ -803,10 +782,10 @@ CREATE TABLE public.data_migrations (
 );
 
 
-ALTER TABLE public.data_migrations OWNER TO mac;
+ALTER TABLE public.data_migrations OWNER TO postgres;
 
 --
--- Name: delayed_jobs; Type: TABLE; Schema: public; Owner: mac
+-- Name: delayed_jobs; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.delayed_jobs (
@@ -825,10 +804,10 @@ CREATE TABLE public.delayed_jobs (
 );
 
 
-ALTER TABLE public.delayed_jobs OWNER TO mac;
+ALTER TABLE public.delayed_jobs OWNER TO postgres;
 
 --
--- Name: delayed_jobs_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: delayed_jobs_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.delayed_jobs_id_seq
@@ -840,17 +819,17 @@ CREATE SEQUENCE public.delayed_jobs_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.delayed_jobs_id_seq OWNER TO mac;
+ALTER TABLE public.delayed_jobs_id_seq OWNER TO postgres;
 
 --
--- Name: delayed_jobs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: delayed_jobs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.delayed_jobs_id_seq OWNED BY public.delayed_jobs.id;
 
 
 --
--- Name: domains; Type: TABLE; Schema: public; Owner: mac
+-- Name: domains; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.domains (
@@ -863,10 +842,10 @@ CREATE TABLE public.domains (
 );
 
 
-ALTER TABLE public.domains OWNER TO mac;
+ALTER TABLE public.domains OWNER TO postgres;
 
 --
--- Name: domains_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: domains_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.domains_id_seq
@@ -877,17 +856,17 @@ CREATE SEQUENCE public.domains_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.domains_id_seq OWNER TO mac;
+ALTER TABLE public.domains_id_seq OWNER TO postgres;
 
 --
--- Name: domains_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: domains_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.domains_id_seq OWNED BY public.domains.id;
 
 
 --
--- Name: evaluation_criteria; Type: TABLE; Schema: public; Owner: mac
+-- Name: evaluation_criteria; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.evaluation_criteria (
@@ -902,10 +881,10 @@ CREATE TABLE public.evaluation_criteria (
 );
 
 
-ALTER TABLE public.evaluation_criteria OWNER TO mac;
+ALTER TABLE public.evaluation_criteria OWNER TO postgres;
 
 --
--- Name: evaluation_criteria_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: evaluation_criteria_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.evaluation_criteria_id_seq
@@ -916,17 +895,17 @@ CREATE SEQUENCE public.evaluation_criteria_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.evaluation_criteria_id_seq OWNER TO mac;
+ALTER TABLE public.evaluation_criteria_id_seq OWNER TO postgres;
 
 --
--- Name: evaluation_criteria_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: evaluation_criteria_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.evaluation_criteria_id_seq OWNED BY public.evaluation_criteria.id;
 
 
 --
--- Name: faculty; Type: TABLE; Schema: public; Owner: mac
+-- Name: faculty; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.faculty (
@@ -950,10 +929,10 @@ CREATE TABLE public.faculty (
 );
 
 
-ALTER TABLE public.faculty OWNER TO mac;
+ALTER TABLE public.faculty OWNER TO postgres;
 
 --
--- Name: faculty_course_enrollments; Type: TABLE; Schema: public; Owner: mac
+-- Name: faculty_course_enrollments; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.faculty_course_enrollments (
@@ -965,10 +944,10 @@ CREATE TABLE public.faculty_course_enrollments (
 );
 
 
-ALTER TABLE public.faculty_course_enrollments OWNER TO mac;
+ALTER TABLE public.faculty_course_enrollments OWNER TO postgres;
 
 --
--- Name: faculty_course_enrollments_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: faculty_course_enrollments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.faculty_course_enrollments_id_seq
@@ -979,17 +958,17 @@ CREATE SEQUENCE public.faculty_course_enrollments_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.faculty_course_enrollments_id_seq OWNER TO mac;
+ALTER TABLE public.faculty_course_enrollments_id_seq OWNER TO postgres;
 
 --
--- Name: faculty_course_enrollments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: faculty_course_enrollments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.faculty_course_enrollments_id_seq OWNED BY public.faculty_course_enrollments.id;
 
 
 --
--- Name: faculty_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: faculty_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.faculty_id_seq
@@ -1001,17 +980,17 @@ CREATE SEQUENCE public.faculty_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.faculty_id_seq OWNER TO mac;
+ALTER TABLE public.faculty_id_seq OWNER TO postgres;
 
 --
--- Name: faculty_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: faculty_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.faculty_id_seq OWNED BY public.faculty.id;
 
 
 --
--- Name: faculty_startup_enrollments; Type: TABLE; Schema: public; Owner: mac
+-- Name: faculty_startup_enrollments; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.faculty_startup_enrollments (
@@ -1023,10 +1002,10 @@ CREATE TABLE public.faculty_startup_enrollments (
 );
 
 
-ALTER TABLE public.faculty_startup_enrollments OWNER TO mac;
+ALTER TABLE public.faculty_startup_enrollments OWNER TO postgres;
 
 --
--- Name: faculty_startup_enrollments_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: faculty_startup_enrollments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.faculty_startup_enrollments_id_seq
@@ -1037,17 +1016,17 @@ CREATE SEQUENCE public.faculty_startup_enrollments_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.faculty_startup_enrollments_id_seq OWNER TO mac;
+ALTER TABLE public.faculty_startup_enrollments_id_seq OWNER TO postgres;
 
 --
--- Name: faculty_startup_enrollments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: faculty_startup_enrollments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.faculty_startup_enrollments_id_seq OWNED BY public.faculty_startup_enrollments.id;
 
 
 --
--- Name: features; Type: TABLE; Schema: public; Owner: mac
+-- Name: features; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.features (
@@ -1059,10 +1038,10 @@ CREATE TABLE public.features (
 );
 
 
-ALTER TABLE public.features OWNER TO mac;
+ALTER TABLE public.features OWNER TO postgres;
 
 --
--- Name: features_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: features_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.features_id_seq
@@ -1074,17 +1053,17 @@ CREATE SEQUENCE public.features_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.features_id_seq OWNER TO mac;
+ALTER TABLE public.features_id_seq OWNER TO postgres;
 
 --
--- Name: features_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: features_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.features_id_seq OWNED BY public.features.id;
 
 
 --
--- Name: founders; Type: TABLE; Schema: public; Owner: mac
+-- Name: founders; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.founders (
@@ -1107,10 +1086,10 @@ CREATE TABLE public.founders (
 );
 
 
-ALTER TABLE public.founders OWNER TO mac;
+ALTER TABLE public.founders OWNER TO postgres;
 
 --
--- Name: founders_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: founders_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.founders_id_seq
@@ -1122,17 +1101,17 @@ CREATE SEQUENCE public.founders_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.founders_id_seq OWNER TO mac;
+ALTER TABLE public.founders_id_seq OWNER TO postgres;
 
 --
--- Name: founders_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: founders_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.founders_id_seq OWNED BY public.founders.id;
 
 
 --
--- Name: issued_certificates; Type: TABLE; Schema: public; Owner: mac
+-- Name: issued_certificates; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.issued_certificates (
@@ -1146,10 +1125,10 @@ CREATE TABLE public.issued_certificates (
 );
 
 
-ALTER TABLE public.issued_certificates OWNER TO mac;
+ALTER TABLE public.issued_certificates OWNER TO postgres;
 
 --
--- Name: issued_certificates_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: issued_certificates_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.issued_certificates_id_seq
@@ -1160,17 +1139,17 @@ CREATE SEQUENCE public.issued_certificates_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.issued_certificates_id_seq OWNER TO mac;
+ALTER TABLE public.issued_certificates_id_seq OWNER TO postgres;
 
 --
--- Name: issued_certificates_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: issued_certificates_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.issued_certificates_id_seq OWNED BY public.issued_certificates.id;
 
 
 --
--- Name: leaderboard_entries; Type: TABLE; Schema: public; Owner: mac
+-- Name: leaderboard_entries; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.leaderboard_entries (
@@ -1184,10 +1163,10 @@ CREATE TABLE public.leaderboard_entries (
 );
 
 
-ALTER TABLE public.leaderboard_entries OWNER TO mac;
+ALTER TABLE public.leaderboard_entries OWNER TO postgres;
 
 --
--- Name: leaderboard_entries_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: leaderboard_entries_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.leaderboard_entries_id_seq
@@ -1198,17 +1177,17 @@ CREATE SEQUENCE public.leaderboard_entries_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.leaderboard_entries_id_seq OWNER TO mac;
+ALTER TABLE public.leaderboard_entries_id_seq OWNER TO postgres;
 
 --
--- Name: leaderboard_entries_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: leaderboard_entries_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.leaderboard_entries_id_seq OWNED BY public.leaderboard_entries.id;
 
 
 --
--- Name: levels; Type: TABLE; Schema: public; Owner: mac
+-- Name: levels; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.levels (
@@ -1223,10 +1202,10 @@ CREATE TABLE public.levels (
 );
 
 
-ALTER TABLE public.levels OWNER TO mac;
+ALTER TABLE public.levels OWNER TO postgres;
 
 --
--- Name: levels_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: levels_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.levels_id_seq
@@ -1238,17 +1217,17 @@ CREATE SEQUENCE public.levels_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.levels_id_seq OWNER TO mac;
+ALTER TABLE public.levels_id_seq OWNER TO postgres;
 
 --
--- Name: levels_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: levels_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.levels_id_seq OWNED BY public.levels.id;
 
 
 --
--- Name: markdown_attachments; Type: TABLE; Schema: public; Owner: mac
+-- Name: markdown_attachments; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.markdown_attachments (
@@ -1261,10 +1240,10 @@ CREATE TABLE public.markdown_attachments (
 );
 
 
-ALTER TABLE public.markdown_attachments OWNER TO mac;
+ALTER TABLE public.markdown_attachments OWNER TO postgres;
 
 --
--- Name: markdown_attachments_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: markdown_attachments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.markdown_attachments_id_seq
@@ -1275,17 +1254,17 @@ CREATE SEQUENCE public.markdown_attachments_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.markdown_attachments_id_seq OWNER TO mac;
+ALTER TABLE public.markdown_attachments_id_seq OWNER TO postgres;
 
 --
--- Name: markdown_attachments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: markdown_attachments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.markdown_attachments_id_seq OWNED BY public.markdown_attachments.id;
 
 
 --
--- Name: platform_feedback; Type: TABLE; Schema: public; Owner: mac
+-- Name: platform_feedback; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.platform_feedback (
@@ -1300,10 +1279,10 @@ CREATE TABLE public.platform_feedback (
 );
 
 
-ALTER TABLE public.platform_feedback OWNER TO mac;
+ALTER TABLE public.platform_feedback OWNER TO postgres;
 
 --
--- Name: platform_feedback_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: platform_feedback_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.platform_feedback_id_seq
@@ -1315,17 +1294,17 @@ CREATE SEQUENCE public.platform_feedback_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.platform_feedback_id_seq OWNER TO mac;
+ALTER TABLE public.platform_feedback_id_seq OWNER TO postgres;
 
 --
--- Name: platform_feedback_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: platform_feedback_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.platform_feedback_id_seq OWNED BY public.platform_feedback.id;
 
 
 --
--- Name: post_likes; Type: TABLE; Schema: public; Owner: mac
+-- Name: post_likes; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.post_likes (
@@ -1337,10 +1316,10 @@ CREATE TABLE public.post_likes (
 );
 
 
-ALTER TABLE public.post_likes OWNER TO mac;
+ALTER TABLE public.post_likes OWNER TO postgres;
 
 --
--- Name: post_likes_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: post_likes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.post_likes_id_seq
@@ -1351,17 +1330,17 @@ CREATE SEQUENCE public.post_likes_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.post_likes_id_seq OWNER TO mac;
+ALTER TABLE public.post_likes_id_seq OWNER TO postgres;
 
 --
--- Name: post_likes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: post_likes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.post_likes_id_seq OWNED BY public.post_likes.id;
 
 
 --
--- Name: posts; Type: TABLE; Schema: public; Owner: mac
+-- Name: posts; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.posts (
@@ -1380,10 +1359,10 @@ CREATE TABLE public.posts (
 );
 
 
-ALTER TABLE public.posts OWNER TO mac;
+ALTER TABLE public.posts OWNER TO postgres;
 
 --
--- Name: posts_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: posts_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.posts_id_seq
@@ -1394,17 +1373,17 @@ CREATE SEQUENCE public.posts_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.posts_id_seq OWNER TO mac;
+ALTER TABLE public.posts_id_seq OWNER TO postgres;
 
 --
--- Name: posts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: posts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.posts_id_seq OWNED BY public.posts.id;
 
 
 --
--- Name: prospective_applicants; Type: TABLE; Schema: public; Owner: mac
+-- Name: prospective_applicants; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.prospective_applicants (
@@ -1419,10 +1398,10 @@ CREATE TABLE public.prospective_applicants (
 );
 
 
-ALTER TABLE public.prospective_applicants OWNER TO mac;
+ALTER TABLE public.prospective_applicants OWNER TO postgres;
 
 --
--- Name: prospective_applicants_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: prospective_applicants_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.prospective_applicants_id_seq
@@ -1434,17 +1413,17 @@ CREATE SEQUENCE public.prospective_applicants_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.prospective_applicants_id_seq OWNER TO mac;
+ALTER TABLE public.prospective_applicants_id_seq OWNER TO postgres;
 
 --
--- Name: prospective_applicants_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: prospective_applicants_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.prospective_applicants_id_seq OWNED BY public.prospective_applicants.id;
 
 
 --
--- Name: public_slack_messages; Type: TABLE; Schema: public; Owner: mac
+-- Name: public_slack_messages; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.public_slack_messages (
@@ -1460,10 +1439,10 @@ CREATE TABLE public.public_slack_messages (
 );
 
 
-ALTER TABLE public.public_slack_messages OWNER TO mac;
+ALTER TABLE public.public_slack_messages OWNER TO postgres;
 
 --
--- Name: public_slack_messages_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: public_slack_messages_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.public_slack_messages_id_seq
@@ -1475,17 +1454,17 @@ CREATE SEQUENCE public.public_slack_messages_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.public_slack_messages_id_seq OWNER TO mac;
+ALTER TABLE public.public_slack_messages_id_seq OWNER TO postgres;
 
 --
--- Name: public_slack_messages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: public_slack_messages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.public_slack_messages_id_seq OWNED BY public.public_slack_messages.id;
 
 
 --
--- Name: quiz_questions; Type: TABLE; Schema: public; Owner: mac
+-- Name: quiz_questions; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.quiz_questions (
@@ -1499,10 +1478,10 @@ CREATE TABLE public.quiz_questions (
 );
 
 
-ALTER TABLE public.quiz_questions OWNER TO mac;
+ALTER TABLE public.quiz_questions OWNER TO postgres;
 
 --
--- Name: quiz_questions_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: quiz_questions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.quiz_questions_id_seq
@@ -1513,17 +1492,17 @@ CREATE SEQUENCE public.quiz_questions_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.quiz_questions_id_seq OWNER TO mac;
+ALTER TABLE public.quiz_questions_id_seq OWNER TO postgres;
 
 --
--- Name: quiz_questions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: quiz_questions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.quiz_questions_id_seq OWNED BY public.quiz_questions.id;
 
 
 --
--- Name: quizzes; Type: TABLE; Schema: public; Owner: mac
+-- Name: quizzes; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.quizzes (
@@ -1535,10 +1514,10 @@ CREATE TABLE public.quizzes (
 );
 
 
-ALTER TABLE public.quizzes OWNER TO mac;
+ALTER TABLE public.quizzes OWNER TO postgres;
 
 --
--- Name: quizzes_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: quizzes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.quizzes_id_seq
@@ -1549,17 +1528,17 @@ CREATE SEQUENCE public.quizzes_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.quizzes_id_seq OWNER TO mac;
+ALTER TABLE public.quizzes_id_seq OWNER TO postgres;
 
 --
--- Name: quizzes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: quizzes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.quizzes_id_seq OWNED BY public.quizzes.id;
 
 
 --
--- Name: resource_versions; Type: TABLE; Schema: public; Owner: mac
+-- Name: resource_versions; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.resource_versions (
@@ -1572,10 +1551,10 @@ CREATE TABLE public.resource_versions (
 );
 
 
-ALTER TABLE public.resource_versions OWNER TO mac;
+ALTER TABLE public.resource_versions OWNER TO postgres;
 
 --
--- Name: resource_versions_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: resource_versions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.resource_versions_id_seq
@@ -1586,17 +1565,17 @@ CREATE SEQUENCE public.resource_versions_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.resource_versions_id_seq OWNER TO mac;
+ALTER TABLE public.resource_versions_id_seq OWNER TO postgres;
 
 --
--- Name: resource_versions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: resource_versions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.resource_versions_id_seq OWNED BY public.resource_versions.id;
 
 
 --
--- Name: resources; Type: TABLE; Schema: public; Owner: mac
+-- Name: resources; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.resources (
@@ -1615,10 +1594,10 @@ CREATE TABLE public.resources (
 );
 
 
-ALTER TABLE public.resources OWNER TO mac;
+ALTER TABLE public.resources OWNER TO postgres;
 
 --
--- Name: resources_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: resources_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.resources_id_seq
@@ -1630,17 +1609,17 @@ CREATE SEQUENCE public.resources_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.resources_id_seq OWNER TO mac;
+ALTER TABLE public.resources_id_seq OWNER TO postgres;
 
 --
--- Name: resources_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: resources_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.resources_id_seq OWNED BY public.resources.id;
 
 
 --
--- Name: schema_migrations; Type: TABLE; Schema: public; Owner: mac
+-- Name: schema_migrations; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.schema_migrations (
@@ -1648,10 +1627,10 @@ CREATE TABLE public.schema_migrations (
 );
 
 
-ALTER TABLE public.schema_migrations OWNER TO mac;
+ALTER TABLE public.schema_migrations OWNER TO postgres;
 
 --
--- Name: school_admins; Type: TABLE; Schema: public; Owner: mac
+-- Name: school_admins; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.school_admins (
@@ -1663,10 +1642,10 @@ CREATE TABLE public.school_admins (
 );
 
 
-ALTER TABLE public.school_admins OWNER TO mac;
+ALTER TABLE public.school_admins OWNER TO postgres;
 
 --
--- Name: school_admins_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: school_admins_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.school_admins_id_seq
@@ -1677,17 +1656,17 @@ CREATE SEQUENCE public.school_admins_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.school_admins_id_seq OWNER TO mac;
+ALTER TABLE public.school_admins_id_seq OWNER TO postgres;
 
 --
--- Name: school_admins_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: school_admins_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.school_admins_id_seq OWNED BY public.school_admins.id;
 
 
 --
--- Name: school_links; Type: TABLE; Schema: public; Owner: mac
+-- Name: school_links; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.school_links (
@@ -1701,10 +1680,10 @@ CREATE TABLE public.school_links (
 );
 
 
-ALTER TABLE public.school_links OWNER TO mac;
+ALTER TABLE public.school_links OWNER TO postgres;
 
 --
--- Name: school_links_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: school_links_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.school_links_id_seq
@@ -1715,17 +1694,17 @@ CREATE SEQUENCE public.school_links_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.school_links_id_seq OWNER TO mac;
+ALTER TABLE public.school_links_id_seq OWNER TO postgres;
 
 --
--- Name: school_links_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: school_links_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.school_links_id_seq OWNED BY public.school_links.id;
 
 
 --
--- Name: school_strings; Type: TABLE; Schema: public; Owner: mac
+-- Name: school_strings; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.school_strings (
@@ -1738,10 +1717,10 @@ CREATE TABLE public.school_strings (
 );
 
 
-ALTER TABLE public.school_strings OWNER TO mac;
+ALTER TABLE public.school_strings OWNER TO postgres;
 
 --
--- Name: school_strings_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: school_strings_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.school_strings_id_seq
@@ -1752,17 +1731,17 @@ CREATE SEQUENCE public.school_strings_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.school_strings_id_seq OWNER TO mac;
+ALTER TABLE public.school_strings_id_seq OWNER TO postgres;
 
 --
--- Name: school_strings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: school_strings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.school_strings_id_seq OWNED BY public.school_strings.id;
 
 
 --
--- Name: schools; Type: TABLE; Schema: public; Owner: mac
+-- Name: schools; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.schools (
@@ -1774,10 +1753,10 @@ CREATE TABLE public.schools (
 );
 
 
-ALTER TABLE public.schools OWNER TO mac;
+ALTER TABLE public.schools OWNER TO postgres;
 
 --
--- Name: schools_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: schools_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.schools_id_seq
@@ -1788,17 +1767,17 @@ CREATE SEQUENCE public.schools_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.schools_id_seq OWNER TO mac;
+ALTER TABLE public.schools_id_seq OWNER TO postgres;
 
 --
--- Name: schools_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: schools_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.schools_id_seq OWNED BY public.schools.id;
 
 
 --
--- Name: shortened_urls; Type: TABLE; Schema: public; Owner: mac
+-- Name: shortened_urls; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.shortened_urls (
@@ -1814,10 +1793,10 @@ CREATE TABLE public.shortened_urls (
 );
 
 
-ALTER TABLE public.shortened_urls OWNER TO mac;
+ALTER TABLE public.shortened_urls OWNER TO postgres;
 
 --
--- Name: shortened_urls_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: shortened_urls_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.shortened_urls_id_seq
@@ -1829,17 +1808,17 @@ CREATE SEQUENCE public.shortened_urls_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.shortened_urls_id_seq OWNER TO mac;
+ALTER TABLE public.shortened_urls_id_seq OWNER TO postgres;
 
 --
--- Name: shortened_urls_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: shortened_urls_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.shortened_urls_id_seq OWNED BY public.shortened_urls.id;
 
 
 --
--- Name: startup_feedback; Type: TABLE; Schema: public; Owner: mac
+-- Name: startup_feedback; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.startup_feedback (
@@ -1857,10 +1836,10 @@ CREATE TABLE public.startup_feedback (
 );
 
 
-ALTER TABLE public.startup_feedback OWNER TO mac;
+ALTER TABLE public.startup_feedback OWNER TO postgres;
 
 --
--- Name: startup_feedback_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: startup_feedback_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.startup_feedback_id_seq
@@ -1872,17 +1851,17 @@ CREATE SEQUENCE public.startup_feedback_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.startup_feedback_id_seq OWNER TO mac;
+ALTER TABLE public.startup_feedback_id_seq OWNER TO postgres;
 
 --
--- Name: startup_feedback_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: startup_feedback_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.startup_feedback_id_seq OWNED BY public.startup_feedback.id;
 
 
 --
--- Name: startups; Type: TABLE; Schema: public; Owner: mac
+-- Name: startups; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.startups (
@@ -1897,10 +1876,10 @@ CREATE TABLE public.startups (
 );
 
 
-ALTER TABLE public.startups OWNER TO mac;
+ALTER TABLE public.startups OWNER TO postgres;
 
 --
--- Name: startups_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: startups_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.startups_id_seq
@@ -1912,17 +1891,17 @@ CREATE SEQUENCE public.startups_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.startups_id_seq OWNER TO mac;
+ALTER TABLE public.startups_id_seq OWNER TO postgres;
 
 --
--- Name: startups_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: startups_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.startups_id_seq OWNED BY public.startups.id;
 
 
 --
--- Name: states; Type: TABLE; Schema: public; Owner: mac
+-- Name: states; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.states (
@@ -1933,10 +1912,10 @@ CREATE TABLE public.states (
 );
 
 
-ALTER TABLE public.states OWNER TO mac;
+ALTER TABLE public.states OWNER TO postgres;
 
 --
--- Name: states_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: states_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.states_id_seq
@@ -1948,17 +1927,17 @@ CREATE SEQUENCE public.states_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.states_id_seq OWNER TO mac;
+ALTER TABLE public.states_id_seq OWNER TO postgres;
 
 --
--- Name: states_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: states_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.states_id_seq OWNED BY public.states.id;
 
 
 --
--- Name: taggings; Type: TABLE; Schema: public; Owner: mac
+-- Name: taggings; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.taggings (
@@ -1973,10 +1952,10 @@ CREATE TABLE public.taggings (
 );
 
 
-ALTER TABLE public.taggings OWNER TO mac;
+ALTER TABLE public.taggings OWNER TO postgres;
 
 --
--- Name: taggings_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: taggings_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.taggings_id_seq
@@ -1988,17 +1967,17 @@ CREATE SEQUENCE public.taggings_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.taggings_id_seq OWNER TO mac;
+ALTER TABLE public.taggings_id_seq OWNER TO postgres;
 
 --
--- Name: taggings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: taggings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.taggings_id_seq OWNED BY public.taggings.id;
 
 
 --
--- Name: tags; Type: TABLE; Schema: public; Owner: mac
+-- Name: tags; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.tags (
@@ -2008,10 +1987,10 @@ CREATE TABLE public.tags (
 );
 
 
-ALTER TABLE public.tags OWNER TO mac;
+ALTER TABLE public.tags OWNER TO postgres;
 
 --
--- Name: tags_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: tags_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.tags_id_seq
@@ -2023,17 +2002,17 @@ CREATE SEQUENCE public.tags_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tags_id_seq OWNER TO mac;
+ALTER TABLE public.tags_id_seq OWNER TO postgres;
 
 --
--- Name: tags_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: tags_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.tags_id_seq OWNED BY public.tags.id;
 
 
 --
--- Name: target_evaluation_criteria; Type: TABLE; Schema: public; Owner: mac
+-- Name: target_evaluation_criteria; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.target_evaluation_criteria (
@@ -2045,10 +2024,10 @@ CREATE TABLE public.target_evaluation_criteria (
 );
 
 
-ALTER TABLE public.target_evaluation_criteria OWNER TO mac;
+ALTER TABLE public.target_evaluation_criteria OWNER TO postgres;
 
 --
--- Name: target_evaluation_criteria_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: target_evaluation_criteria_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.target_evaluation_criteria_id_seq
@@ -2059,17 +2038,17 @@ CREATE SEQUENCE public.target_evaluation_criteria_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.target_evaluation_criteria_id_seq OWNER TO mac;
+ALTER TABLE public.target_evaluation_criteria_id_seq OWNER TO postgres;
 
 --
--- Name: target_evaluation_criteria_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: target_evaluation_criteria_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.target_evaluation_criteria_id_seq OWNED BY public.target_evaluation_criteria.id;
 
 
 --
--- Name: target_groups; Type: TABLE; Schema: public; Owner: mac
+-- Name: target_groups; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.target_groups (
@@ -2085,10 +2064,10 @@ CREATE TABLE public.target_groups (
 );
 
 
-ALTER TABLE public.target_groups OWNER TO mac;
+ALTER TABLE public.target_groups OWNER TO postgres;
 
 --
--- Name: target_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: target_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.target_groups_id_seq
@@ -2100,17 +2079,17 @@ CREATE SEQUENCE public.target_groups_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.target_groups_id_seq OWNER TO mac;
+ALTER TABLE public.target_groups_id_seq OWNER TO postgres;
 
 --
--- Name: target_groups_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: target_groups_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.target_groups_id_seq OWNED BY public.target_groups.id;
 
 
 --
--- Name: target_prerequisites; Type: TABLE; Schema: public; Owner: mac
+-- Name: target_prerequisites; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.target_prerequisites (
@@ -2120,10 +2099,10 @@ CREATE TABLE public.target_prerequisites (
 );
 
 
-ALTER TABLE public.target_prerequisites OWNER TO mac;
+ALTER TABLE public.target_prerequisites OWNER TO postgres;
 
 --
--- Name: target_prerequisites_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: target_prerequisites_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.target_prerequisites_id_seq
@@ -2135,17 +2114,17 @@ CREATE SEQUENCE public.target_prerequisites_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.target_prerequisites_id_seq OWNER TO mac;
+ALTER TABLE public.target_prerequisites_id_seq OWNER TO postgres;
 
 --
--- Name: target_prerequisites_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: target_prerequisites_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.target_prerequisites_id_seq OWNED BY public.target_prerequisites.id;
 
 
 --
--- Name: target_resources; Type: TABLE; Schema: public; Owner: mac
+-- Name: target_resources; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.target_resources (
@@ -2155,10 +2134,10 @@ CREATE TABLE public.target_resources (
 );
 
 
-ALTER TABLE public.target_resources OWNER TO mac;
+ALTER TABLE public.target_resources OWNER TO postgres;
 
 --
--- Name: target_resources_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: target_resources_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.target_resources_id_seq
@@ -2169,17 +2148,17 @@ CREATE SEQUENCE public.target_resources_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.target_resources_id_seq OWNER TO mac;
+ALTER TABLE public.target_resources_id_seq OWNER TO postgres;
 
 --
--- Name: target_resources_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: target_resources_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.target_resources_id_seq OWNED BY public.target_resources.id;
 
 
 --
--- Name: target_versions; Type: TABLE; Schema: public; Owner: mac
+-- Name: target_versions; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.target_versions (
@@ -2190,10 +2169,10 @@ CREATE TABLE public.target_versions (
 );
 
 
-ALTER TABLE public.target_versions OWNER TO mac;
+ALTER TABLE public.target_versions OWNER TO postgres;
 
 --
--- Name: target_versions_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: target_versions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.target_versions_id_seq
@@ -2204,17 +2183,17 @@ CREATE SEQUENCE public.target_versions_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.target_versions_id_seq OWNER TO mac;
+ALTER TABLE public.target_versions_id_seq OWNER TO postgres;
 
 --
--- Name: target_versions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: target_versions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.target_versions_id_seq OWNED BY public.target_versions.id;
 
 
 --
--- Name: targets; Type: TABLE; Schema: public; Owner: mac
+-- Name: targets; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.targets (
@@ -2250,10 +2229,10 @@ CREATE TABLE public.targets (
 );
 
 
-ALTER TABLE public.targets OWNER TO mac;
+ALTER TABLE public.targets OWNER TO postgres;
 
 --
--- Name: targets_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: targets_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.targets_id_seq
@@ -2265,17 +2244,17 @@ CREATE SEQUENCE public.targets_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.targets_id_seq OWNER TO mac;
+ALTER TABLE public.targets_id_seq OWNER TO postgres;
 
 --
--- Name: targets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: targets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.targets_id_seq OWNED BY public.targets.id;
 
 
 --
--- Name: text_versions; Type: TABLE; Schema: public; Owner: mac
+-- Name: text_versions; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.text_versions (
@@ -2290,10 +2269,10 @@ CREATE TABLE public.text_versions (
 );
 
 
-ALTER TABLE public.text_versions OWNER TO mac;
+ALTER TABLE public.text_versions OWNER TO postgres;
 
 --
--- Name: text_versions_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: text_versions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.text_versions_id_seq
@@ -2304,17 +2283,17 @@ CREATE SEQUENCE public.text_versions_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.text_versions_id_seq OWNER TO mac;
+ALTER TABLE public.text_versions_id_seq OWNER TO postgres;
 
 --
--- Name: text_versions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: text_versions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.text_versions_id_seq OWNED BY public.text_versions.id;
 
 
 --
--- Name: timeline_event_files; Type: TABLE; Schema: public; Owner: mac
+-- Name: timeline_event_files; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.timeline_event_files (
@@ -2326,10 +2305,10 @@ CREATE TABLE public.timeline_event_files (
 );
 
 
-ALTER TABLE public.timeline_event_files OWNER TO mac;
+ALTER TABLE public.timeline_event_files OWNER TO postgres;
 
 --
--- Name: timeline_event_files_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: timeline_event_files_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.timeline_event_files_id_seq
@@ -2341,17 +2320,17 @@ CREATE SEQUENCE public.timeline_event_files_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.timeline_event_files_id_seq OWNER TO mac;
+ALTER TABLE public.timeline_event_files_id_seq OWNER TO postgres;
 
 --
--- Name: timeline_event_files_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: timeline_event_files_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.timeline_event_files_id_seq OWNED BY public.timeline_event_files.id;
 
 
 --
--- Name: timeline_event_grades; Type: TABLE; Schema: public; Owner: mac
+-- Name: timeline_event_grades; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.timeline_event_grades (
@@ -2362,10 +2341,10 @@ CREATE TABLE public.timeline_event_grades (
 );
 
 
-ALTER TABLE public.timeline_event_grades OWNER TO mac;
+ALTER TABLE public.timeline_event_grades OWNER TO postgres;
 
 --
--- Name: timeline_event_grades_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: timeline_event_grades_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.timeline_event_grades_id_seq
@@ -2376,17 +2355,17 @@ CREATE SEQUENCE public.timeline_event_grades_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.timeline_event_grades_id_seq OWNER TO mac;
+ALTER TABLE public.timeline_event_grades_id_seq OWNER TO postgres;
 
 --
--- Name: timeline_event_grades_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: timeline_event_grades_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.timeline_event_grades_id_seq OWNED BY public.timeline_event_grades.id;
 
 
 --
--- Name: timeline_event_owners; Type: TABLE; Schema: public; Owner: mac
+-- Name: timeline_event_owners; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.timeline_event_owners (
@@ -2398,10 +2377,10 @@ CREATE TABLE public.timeline_event_owners (
 );
 
 
-ALTER TABLE public.timeline_event_owners OWNER TO mac;
+ALTER TABLE public.timeline_event_owners OWNER TO postgres;
 
 --
--- Name: timeline_event_owners_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: timeline_event_owners_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.timeline_event_owners_id_seq
@@ -2412,17 +2391,17 @@ CREATE SEQUENCE public.timeline_event_owners_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.timeline_event_owners_id_seq OWNER TO mac;
+ALTER TABLE public.timeline_event_owners_id_seq OWNER TO postgres;
 
 --
--- Name: timeline_event_owners_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: timeline_event_owners_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.timeline_event_owners_id_seq OWNED BY public.timeline_event_owners.id;
 
 
 --
--- Name: timeline_events; Type: TABLE; Schema: public; Owner: mac
+-- Name: timeline_events; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.timeline_events (
@@ -2442,10 +2421,10 @@ CREATE TABLE public.timeline_events (
 );
 
 
-ALTER TABLE public.timeline_events OWNER TO mac;
+ALTER TABLE public.timeline_events OWNER TO postgres;
 
 --
--- Name: timeline_events_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: timeline_events_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.timeline_events_id_seq
@@ -2457,17 +2436,17 @@ CREATE SEQUENCE public.timeline_events_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.timeline_events_id_seq OWNER TO mac;
+ALTER TABLE public.timeline_events_id_seq OWNER TO postgres;
 
 --
--- Name: timeline_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: timeline_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.timeline_events_id_seq OWNED BY public.timeline_events.id;
 
 
 --
--- Name: topics; Type: TABLE; Schema: public; Owner: mac
+-- Name: topics; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.topics (
@@ -2482,10 +2461,10 @@ CREATE TABLE public.topics (
 );
 
 
-ALTER TABLE public.topics OWNER TO mac;
+ALTER TABLE public.topics OWNER TO postgres;
 
 --
--- Name: topics_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: topics_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.topics_id_seq
@@ -2496,17 +2475,17 @@ CREATE SEQUENCE public.topics_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.topics_id_seq OWNER TO mac;
+ALTER TABLE public.topics_id_seq OWNER TO postgres;
 
 --
--- Name: topics_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: topics_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.topics_id_seq OWNED BY public.topics.id;
 
 
 --
--- Name: universities; Type: TABLE; Schema: public; Owner: mac
+-- Name: universities; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.universities (
@@ -2518,10 +2497,10 @@ CREATE TABLE public.universities (
 );
 
 
-ALTER TABLE public.universities OWNER TO mac;
+ALTER TABLE public.universities OWNER TO postgres;
 
 --
--- Name: universities_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: universities_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.universities_id_seq
@@ -2533,17 +2512,17 @@ CREATE SEQUENCE public.universities_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.universities_id_seq OWNER TO mac;
+ALTER TABLE public.universities_id_seq OWNER TO postgres;
 
 --
--- Name: universities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: universities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.universities_id_seq OWNED BY public.universities.id;
 
 
 --
--- Name: user_activities; Type: TABLE; Schema: public; Owner: mac
+-- Name: user_activities; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.user_activities (
@@ -2556,10 +2535,10 @@ CREATE TABLE public.user_activities (
 );
 
 
-ALTER TABLE public.user_activities OWNER TO mac;
+ALTER TABLE public.user_activities OWNER TO postgres;
 
 --
--- Name: user_activities_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: user_activities_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.user_activities_id_seq
@@ -2571,17 +2550,17 @@ CREATE SEQUENCE public.user_activities_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.user_activities_id_seq OWNER TO mac;
+ALTER TABLE public.user_activities_id_seq OWNER TO postgres;
 
 --
--- Name: user_activities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: user_activities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.user_activities_id_seq OWNED BY public.user_activities.id;
 
 
 --
--- Name: users; Type: TABLE; Schema: public; Owner: mac
+-- Name: users; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.users (
@@ -2626,10 +2605,10 @@ CREATE TABLE public.users (
 );
 
 
-ALTER TABLE public.users OWNER TO mac;
+ALTER TABLE public.users OWNER TO postgres;
 
 --
--- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: mac
+-- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.users_id_seq
@@ -2641,17 +2620,17 @@ CREATE SEQUENCE public.users_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.users_id_seq OWNER TO mac;
+ALTER TABLE public.users_id_seq OWNER TO postgres;
 
 --
--- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: mac
+-- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 
 
 --
--- Name: visits; Type: TABLE; Schema: public; Owner: mac
+-- Name: visits; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.visits (
@@ -2685,458 +2664,458 @@ CREATE TABLE public.visits (
 );
 
 
-ALTER TABLE public.visits OWNER TO mac;
+ALTER TABLE public.visits OWNER TO postgres;
 
 --
--- Name: active_admin_comments id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: active_admin_comments id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN id SET DEFAULT nextval('public.active_admin_comments_id_seq'::regclass);
 
 
 --
--- Name: active_storage_attachments id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: active_storage_attachments id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN id SET DEFAULT nextval('public.active_storage_attachments_id_seq'::regclass);
 
 
 --
--- Name: active_storage_blobs id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: active_storage_blobs id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN id SET DEFAULT nextval('public.active_storage_blobs_id_seq'::regclass);
 
 
 --
--- Name: admin_users id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: admin_users id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.admin_users ALTER COLUMN id SET DEFAULT nextval('public.admin_users_id_seq'::regclass);
 
 
 --
--- Name: answer_options id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: answer_options id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.answer_options ALTER COLUMN id SET DEFAULT nextval('public.answer_options_id_seq'::regclass);
 
 
 --
--- Name: applicants id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: applicants id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.applicants ALTER COLUMN id SET DEFAULT nextval('public.applicants_id_seq'::regclass);
 
 
 --
--- Name: bounce_reports id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: bounce_reports id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.bounce_reports ALTER COLUMN id SET DEFAULT nextval('public.bounce_reports_id_seq'::regclass);
 
 
 --
--- Name: certificates id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: certificates id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.certificates ALTER COLUMN id SET DEFAULT nextval('public.certificates_id_seq'::regclass);
 
 
 --
--- Name: coach_notes id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: coach_notes id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.coach_notes ALTER COLUMN id SET DEFAULT nextval('public.coach_notes_id_seq'::regclass);
 
 
 --
--- Name: colleges id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: colleges id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.colleges ALTER COLUMN id SET DEFAULT nextval('public.colleges_id_seq'::regclass);
 
 
 --
--- Name: communities id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: communities id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.communities ALTER COLUMN id SET DEFAULT nextval('public.communities_id_seq'::regclass);
 
 
 --
--- Name: community_course_connections id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: community_course_connections id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.community_course_connections ALTER COLUMN id SET DEFAULT nextval('public.community_course_connections_id_seq'::regclass);
 
 
 --
--- Name: connect_requests id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: connect_requests id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.connect_requests ALTER COLUMN id SET DEFAULT nextval('public.connect_requests_id_seq'::regclass);
 
 
 --
--- Name: connect_slots id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: connect_slots id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.connect_slots ALTER COLUMN id SET DEFAULT nextval('public.connect_slots_id_seq'::regclass);
 
 
 --
--- Name: content_blocks id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: content_blocks id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.content_blocks ALTER COLUMN id SET DEFAULT nextval('public.content_blocks_id_seq'::regclass);
 
 
 --
--- Name: course_authors id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: course_authors id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_authors ALTER COLUMN id SET DEFAULT nextval('public.course_authors_id_seq'::regclass);
 
 
 --
--- Name: course_exports id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: course_exports id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_exports ALTER COLUMN id SET DEFAULT nextval('public.course_exports_id_seq'::regclass);
 
 
 --
--- Name: courses id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: courses id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.courses ALTER COLUMN id SET DEFAULT nextval('public.courses_id_seq'::regclass);
 
 
 --
--- Name: delayed_jobs id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: delayed_jobs id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.delayed_jobs ALTER COLUMN id SET DEFAULT nextval('public.delayed_jobs_id_seq'::regclass);
 
 
 --
--- Name: domains id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: domains id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.domains ALTER COLUMN id SET DEFAULT nextval('public.domains_id_seq'::regclass);
 
 
 --
--- Name: evaluation_criteria id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: evaluation_criteria id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.evaluation_criteria ALTER COLUMN id SET DEFAULT nextval('public.evaluation_criteria_id_seq'::regclass);
 
 
 --
--- Name: faculty id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: faculty id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty ALTER COLUMN id SET DEFAULT nextval('public.faculty_id_seq'::regclass);
 
 
 --
--- Name: faculty_course_enrollments id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: faculty_course_enrollments id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_course_enrollments ALTER COLUMN id SET DEFAULT nextval('public.faculty_course_enrollments_id_seq'::regclass);
 
 
 --
--- Name: faculty_startup_enrollments id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: faculty_startup_enrollments id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_startup_enrollments ALTER COLUMN id SET DEFAULT nextval('public.faculty_startup_enrollments_id_seq'::regclass);
 
 
 --
--- Name: features id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: features id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features ALTER COLUMN id SET DEFAULT nextval('public.features_id_seq'::regclass);
 
 
 --
--- Name: founders id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: founders id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.founders ALTER COLUMN id SET DEFAULT nextval('public.founders_id_seq'::regclass);
 
 
 --
--- Name: issued_certificates id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: issued_certificates id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.issued_certificates ALTER COLUMN id SET DEFAULT nextval('public.issued_certificates_id_seq'::regclass);
 
 
 --
--- Name: leaderboard_entries id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: leaderboard_entries id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.leaderboard_entries ALTER COLUMN id SET DEFAULT nextval('public.leaderboard_entries_id_seq'::regclass);
 
 
 --
--- Name: levels id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: levels id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.levels ALTER COLUMN id SET DEFAULT nextval('public.levels_id_seq'::regclass);
 
 
 --
--- Name: markdown_attachments id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: markdown_attachments id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.markdown_attachments ALTER COLUMN id SET DEFAULT nextval('public.markdown_attachments_id_seq'::regclass);
 
 
 --
--- Name: platform_feedback id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: platform_feedback id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.platform_feedback ALTER COLUMN id SET DEFAULT nextval('public.platform_feedback_id_seq'::regclass);
 
 
 --
--- Name: post_likes id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: post_likes id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.post_likes ALTER COLUMN id SET DEFAULT nextval('public.post_likes_id_seq'::regclass);
 
 
 --
--- Name: posts id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: posts id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.posts ALTER COLUMN id SET DEFAULT nextval('public.posts_id_seq'::regclass);
 
 
 --
--- Name: prospective_applicants id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: prospective_applicants id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.prospective_applicants ALTER COLUMN id SET DEFAULT nextval('public.prospective_applicants_id_seq'::regclass);
 
 
 --
--- Name: public_slack_messages id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: public_slack_messages id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.public_slack_messages ALTER COLUMN id SET DEFAULT nextval('public.public_slack_messages_id_seq'::regclass);
 
 
 --
--- Name: quiz_questions id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: quiz_questions id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.quiz_questions ALTER COLUMN id SET DEFAULT nextval('public.quiz_questions_id_seq'::regclass);
 
 
 --
--- Name: quizzes id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: quizzes id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.quizzes ALTER COLUMN id SET DEFAULT nextval('public.quizzes_id_seq'::regclass);
 
 
 --
--- Name: resource_versions id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: resource_versions id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.resource_versions ALTER COLUMN id SET DEFAULT nextval('public.resource_versions_id_seq'::regclass);
 
 
 --
--- Name: resources id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: resources id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.resources ALTER COLUMN id SET DEFAULT nextval('public.resources_id_seq'::regclass);
 
 
 --
--- Name: school_admins id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: school_admins id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_admins ALTER COLUMN id SET DEFAULT nextval('public.school_admins_id_seq'::regclass);
 
 
 --
--- Name: school_links id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: school_links id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_links ALTER COLUMN id SET DEFAULT nextval('public.school_links_id_seq'::regclass);
 
 
 --
--- Name: school_strings id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: school_strings id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_strings ALTER COLUMN id SET DEFAULT nextval('public.school_strings_id_seq'::regclass);
 
 
 --
--- Name: schools id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: schools id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.schools ALTER COLUMN id SET DEFAULT nextval('public.schools_id_seq'::regclass);
 
 
 --
--- Name: shortened_urls id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: shortened_urls id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.shortened_urls ALTER COLUMN id SET DEFAULT nextval('public.shortened_urls_id_seq'::regclass);
 
 
 --
--- Name: startup_feedback id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: startup_feedback id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.startup_feedback ALTER COLUMN id SET DEFAULT nextval('public.startup_feedback_id_seq'::regclass);
 
 
 --
--- Name: startups id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: startups id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.startups ALTER COLUMN id SET DEFAULT nextval('public.startups_id_seq'::regclass);
 
 
 --
--- Name: states id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: states id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.states ALTER COLUMN id SET DEFAULT nextval('public.states_id_seq'::regclass);
 
 
 --
--- Name: taggings id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: taggings id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggings ALTER COLUMN id SET DEFAULT nextval('public.taggings_id_seq'::regclass);
 
 
 --
--- Name: tags id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: tags id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.tags ALTER COLUMN id SET DEFAULT nextval('public.tags_id_seq'::regclass);
 
 
 --
--- Name: target_evaluation_criteria id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: target_evaluation_criteria id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_evaluation_criteria ALTER COLUMN id SET DEFAULT nextval('public.target_evaluation_criteria_id_seq'::regclass);
 
 
 --
--- Name: target_groups id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: target_groups id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_groups ALTER COLUMN id SET DEFAULT nextval('public.target_groups_id_seq'::regclass);
 
 
 --
--- Name: target_prerequisites id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: target_prerequisites id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_prerequisites ALTER COLUMN id SET DEFAULT nextval('public.target_prerequisites_id_seq'::regclass);
 
 
 --
--- Name: target_resources id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: target_resources id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_resources ALTER COLUMN id SET DEFAULT nextval('public.target_resources_id_seq'::regclass);
 
 
 --
--- Name: target_versions id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: target_versions id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_versions ALTER COLUMN id SET DEFAULT nextval('public.target_versions_id_seq'::regclass);
 
 
 --
--- Name: targets id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: targets id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.targets ALTER COLUMN id SET DEFAULT nextval('public.targets_id_seq'::regclass);
 
 
 --
--- Name: text_versions id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: text_versions id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.text_versions ALTER COLUMN id SET DEFAULT nextval('public.text_versions_id_seq'::regclass);
 
 
 --
--- Name: timeline_event_files id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: timeline_event_files id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_event_files ALTER COLUMN id SET DEFAULT nextval('public.timeline_event_files_id_seq'::regclass);
 
 
 --
--- Name: timeline_event_grades id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: timeline_event_grades id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_event_grades ALTER COLUMN id SET DEFAULT nextval('public.timeline_event_grades_id_seq'::regclass);
 
 
 --
--- Name: timeline_event_owners id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: timeline_event_owners id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_event_owners ALTER COLUMN id SET DEFAULT nextval('public.timeline_event_owners_id_seq'::regclass);
 
 
 --
--- Name: timeline_events id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: timeline_events id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_events ALTER COLUMN id SET DEFAULT nextval('public.timeline_events_id_seq'::regclass);
 
 
 --
--- Name: topics id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: topics id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.topics ALTER COLUMN id SET DEFAULT nextval('public.topics_id_seq'::regclass);
 
 
 --
--- Name: universities id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: universities id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.universities ALTER COLUMN id SET DEFAULT nextval('public.universities_id_seq'::regclass);
 
 
 --
--- Name: user_activities id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: user_activities id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.user_activities ALTER COLUMN id SET DEFAULT nextval('public.user_activities_id_seq'::regclass);
 
 
 --
--- Name: users id; Type: DEFAULT; Schema: public; Owner: mac
+-- Name: users id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
 
 
 --
--- Name: active_admin_comments active_admin_comments_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: active_admin_comments active_admin_comments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.active_admin_comments
@@ -3144,7 +3123,7 @@ ALTER TABLE ONLY public.active_admin_comments
 
 
 --
--- Name: active_storage_attachments active_storage_attachments_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: active_storage_attachments active_storage_attachments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.active_storage_attachments
@@ -3152,7 +3131,7 @@ ALTER TABLE ONLY public.active_storage_attachments
 
 
 --
--- Name: active_storage_blobs active_storage_blobs_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: active_storage_blobs active_storage_blobs_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.active_storage_blobs
@@ -3160,7 +3139,7 @@ ALTER TABLE ONLY public.active_storage_blobs
 
 
 --
--- Name: admin_users admin_users_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: admin_users admin_users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.admin_users
@@ -3168,7 +3147,7 @@ ALTER TABLE ONLY public.admin_users
 
 
 --
--- Name: ahoy_events ahoy_events_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: ahoy_events ahoy_events_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.ahoy_events
@@ -3176,7 +3155,7 @@ ALTER TABLE ONLY public.ahoy_events
 
 
 --
--- Name: answer_options answer_options_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: answer_options answer_options_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.answer_options
@@ -3184,7 +3163,7 @@ ALTER TABLE ONLY public.answer_options
 
 
 --
--- Name: applicants applicants_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: applicants applicants_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.applicants
@@ -3192,7 +3171,7 @@ ALTER TABLE ONLY public.applicants
 
 
 --
--- Name: ar_internal_metadata ar_internal_metadata_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: ar_internal_metadata ar_internal_metadata_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.ar_internal_metadata
@@ -3200,7 +3179,7 @@ ALTER TABLE ONLY public.ar_internal_metadata
 
 
 --
--- Name: bounce_reports bounce_reports_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: bounce_reports bounce_reports_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.bounce_reports
@@ -3208,7 +3187,7 @@ ALTER TABLE ONLY public.bounce_reports
 
 
 --
--- Name: certificates certificates_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: certificates certificates_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.certificates
@@ -3216,7 +3195,7 @@ ALTER TABLE ONLY public.certificates
 
 
 --
--- Name: coach_notes coach_notes_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: coach_notes coach_notes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.coach_notes
@@ -3224,7 +3203,7 @@ ALTER TABLE ONLY public.coach_notes
 
 
 --
--- Name: colleges colleges_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: colleges colleges_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.colleges
@@ -3232,7 +3211,7 @@ ALTER TABLE ONLY public.colleges
 
 
 --
--- Name: communities communities_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: communities communities_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.communities
@@ -3240,7 +3219,7 @@ ALTER TABLE ONLY public.communities
 
 
 --
--- Name: community_course_connections community_course_connections_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: community_course_connections community_course_connections_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.community_course_connections
@@ -3248,7 +3227,7 @@ ALTER TABLE ONLY public.community_course_connections
 
 
 --
--- Name: connect_requests connect_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: connect_requests connect_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.connect_requests
@@ -3256,7 +3235,7 @@ ALTER TABLE ONLY public.connect_requests
 
 
 --
--- Name: connect_slots connect_slots_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: connect_slots connect_slots_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.connect_slots
@@ -3264,7 +3243,7 @@ ALTER TABLE ONLY public.connect_slots
 
 
 --
--- Name: content_blocks content_blocks_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: content_blocks content_blocks_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.content_blocks
@@ -3272,7 +3251,7 @@ ALTER TABLE ONLY public.content_blocks
 
 
 --
--- Name: course_authors course_authors_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: course_authors course_authors_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_authors
@@ -3280,7 +3259,7 @@ ALTER TABLE ONLY public.course_authors
 
 
 --
--- Name: course_exports course_exports_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: course_exports course_exports_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_exports
@@ -3288,7 +3267,7 @@ ALTER TABLE ONLY public.course_exports
 
 
 --
--- Name: courses courses_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: courses courses_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.courses
@@ -3296,7 +3275,7 @@ ALTER TABLE ONLY public.courses
 
 
 --
--- Name: delayed_jobs delayed_jobs_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: delayed_jobs delayed_jobs_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.delayed_jobs
@@ -3304,7 +3283,7 @@ ALTER TABLE ONLY public.delayed_jobs
 
 
 --
--- Name: domains domains_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: domains domains_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.domains
@@ -3312,7 +3291,7 @@ ALTER TABLE ONLY public.domains
 
 
 --
--- Name: evaluation_criteria evaluation_criteria_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: evaluation_criteria evaluation_criteria_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.evaluation_criteria
@@ -3320,7 +3299,7 @@ ALTER TABLE ONLY public.evaluation_criteria
 
 
 --
--- Name: faculty_course_enrollments faculty_course_enrollments_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: faculty_course_enrollments faculty_course_enrollments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_course_enrollments
@@ -3328,7 +3307,7 @@ ALTER TABLE ONLY public.faculty_course_enrollments
 
 
 --
--- Name: faculty faculty_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: faculty faculty_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty
@@ -3336,7 +3315,7 @@ ALTER TABLE ONLY public.faculty
 
 
 --
--- Name: faculty_startup_enrollments faculty_startup_enrollments_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: faculty_startup_enrollments faculty_startup_enrollments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_startup_enrollments
@@ -3344,7 +3323,7 @@ ALTER TABLE ONLY public.faculty_startup_enrollments
 
 
 --
--- Name: features features_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: features features_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features
@@ -3352,7 +3331,7 @@ ALTER TABLE ONLY public.features
 
 
 --
--- Name: founders founders_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: founders founders_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.founders
@@ -3360,7 +3339,7 @@ ALTER TABLE ONLY public.founders
 
 
 --
--- Name: issued_certificates issued_certificates_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: issued_certificates issued_certificates_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.issued_certificates
@@ -3368,7 +3347,7 @@ ALTER TABLE ONLY public.issued_certificates
 
 
 --
--- Name: leaderboard_entries leaderboard_entries_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: leaderboard_entries leaderboard_entries_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.leaderboard_entries
@@ -3376,7 +3355,7 @@ ALTER TABLE ONLY public.leaderboard_entries
 
 
 --
--- Name: levels levels_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: levels levels_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.levels
@@ -3384,7 +3363,7 @@ ALTER TABLE ONLY public.levels
 
 
 --
--- Name: markdown_attachments markdown_attachments_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: markdown_attachments markdown_attachments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.markdown_attachments
@@ -3392,7 +3371,7 @@ ALTER TABLE ONLY public.markdown_attachments
 
 
 --
--- Name: platform_feedback platform_feedback_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: platform_feedback platform_feedback_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.platform_feedback
@@ -3400,7 +3379,7 @@ ALTER TABLE ONLY public.platform_feedback
 
 
 --
--- Name: post_likes post_likes_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: post_likes post_likes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.post_likes
@@ -3408,7 +3387,7 @@ ALTER TABLE ONLY public.post_likes
 
 
 --
--- Name: posts posts_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: posts posts_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.posts
@@ -3416,7 +3395,7 @@ ALTER TABLE ONLY public.posts
 
 
 --
--- Name: prospective_applicants prospective_applicants_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: prospective_applicants prospective_applicants_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.prospective_applicants
@@ -3424,7 +3403,7 @@ ALTER TABLE ONLY public.prospective_applicants
 
 
 --
--- Name: public_slack_messages public_slack_messages_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: public_slack_messages public_slack_messages_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.public_slack_messages
@@ -3432,7 +3411,7 @@ ALTER TABLE ONLY public.public_slack_messages
 
 
 --
--- Name: quiz_questions quiz_questions_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: quiz_questions quiz_questions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.quiz_questions
@@ -3440,7 +3419,7 @@ ALTER TABLE ONLY public.quiz_questions
 
 
 --
--- Name: quizzes quizzes_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: quizzes quizzes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.quizzes
@@ -3448,7 +3427,7 @@ ALTER TABLE ONLY public.quizzes
 
 
 --
--- Name: resource_versions resource_versions_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: resource_versions resource_versions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.resource_versions
@@ -3456,7 +3435,7 @@ ALTER TABLE ONLY public.resource_versions
 
 
 --
--- Name: resources resources_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: resources resources_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.resources
@@ -3464,7 +3443,7 @@ ALTER TABLE ONLY public.resources
 
 
 --
--- Name: schema_migrations schema_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: schema_migrations schema_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.schema_migrations
@@ -3472,7 +3451,7 @@ ALTER TABLE ONLY public.schema_migrations
 
 
 --
--- Name: school_admins school_admins_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: school_admins school_admins_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_admins
@@ -3480,7 +3459,7 @@ ALTER TABLE ONLY public.school_admins
 
 
 --
--- Name: school_links school_links_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: school_links school_links_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_links
@@ -3488,7 +3467,7 @@ ALTER TABLE ONLY public.school_links
 
 
 --
--- Name: school_strings school_strings_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: school_strings school_strings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_strings
@@ -3496,7 +3475,7 @@ ALTER TABLE ONLY public.school_strings
 
 
 --
--- Name: schools schools_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: schools schools_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.schools
@@ -3504,7 +3483,7 @@ ALTER TABLE ONLY public.schools
 
 
 --
--- Name: shortened_urls shortened_urls_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: shortened_urls shortened_urls_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.shortened_urls
@@ -3512,7 +3491,7 @@ ALTER TABLE ONLY public.shortened_urls
 
 
 --
--- Name: startup_feedback startup_feedback_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: startup_feedback startup_feedback_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.startup_feedback
@@ -3520,7 +3499,7 @@ ALTER TABLE ONLY public.startup_feedback
 
 
 --
--- Name: startups startups_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: startups startups_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.startups
@@ -3528,7 +3507,7 @@ ALTER TABLE ONLY public.startups
 
 
 --
--- Name: states states_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: states states_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.states
@@ -3536,7 +3515,7 @@ ALTER TABLE ONLY public.states
 
 
 --
--- Name: taggings taggings_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: taggings taggings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggings
@@ -3544,7 +3523,7 @@ ALTER TABLE ONLY public.taggings
 
 
 --
--- Name: tags tags_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: tags tags_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.tags
@@ -3552,7 +3531,7 @@ ALTER TABLE ONLY public.tags
 
 
 --
--- Name: target_evaluation_criteria target_evaluation_criteria_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_evaluation_criteria target_evaluation_criteria_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_evaluation_criteria
@@ -3560,7 +3539,7 @@ ALTER TABLE ONLY public.target_evaluation_criteria
 
 
 --
--- Name: target_groups target_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_groups target_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_groups
@@ -3568,7 +3547,7 @@ ALTER TABLE ONLY public.target_groups
 
 
 --
--- Name: target_prerequisites target_prerequisites_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_prerequisites target_prerequisites_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_prerequisites
@@ -3576,7 +3555,7 @@ ALTER TABLE ONLY public.target_prerequisites
 
 
 --
--- Name: target_resources target_resources_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_resources target_resources_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_resources
@@ -3584,7 +3563,7 @@ ALTER TABLE ONLY public.target_resources
 
 
 --
--- Name: target_versions target_versions_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_versions target_versions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_versions
@@ -3592,7 +3571,7 @@ ALTER TABLE ONLY public.target_versions
 
 
 --
--- Name: targets targets_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: targets targets_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.targets
@@ -3600,7 +3579,7 @@ ALTER TABLE ONLY public.targets
 
 
 --
--- Name: text_versions text_versions_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: text_versions text_versions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.text_versions
@@ -3608,7 +3587,7 @@ ALTER TABLE ONLY public.text_versions
 
 
 --
--- Name: timeline_event_files timeline_event_files_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: timeline_event_files timeline_event_files_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_event_files
@@ -3616,7 +3595,7 @@ ALTER TABLE ONLY public.timeline_event_files
 
 
 --
--- Name: timeline_event_grades timeline_event_grades_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: timeline_event_grades timeline_event_grades_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_event_grades
@@ -3624,7 +3603,7 @@ ALTER TABLE ONLY public.timeline_event_grades
 
 
 --
--- Name: timeline_event_owners timeline_event_owners_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: timeline_event_owners timeline_event_owners_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_event_owners
@@ -3632,7 +3611,7 @@ ALTER TABLE ONLY public.timeline_event_owners
 
 
 --
--- Name: timeline_events timeline_events_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: timeline_events timeline_events_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_events
@@ -3640,7 +3619,7 @@ ALTER TABLE ONLY public.timeline_events
 
 
 --
--- Name: topics topics_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: topics topics_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.topics
@@ -3648,7 +3627,7 @@ ALTER TABLE ONLY public.topics
 
 
 --
--- Name: universities universities_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: universities universities_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.universities
@@ -3656,7 +3635,7 @@ ALTER TABLE ONLY public.universities
 
 
 --
--- Name: user_activities user_activities_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: user_activities user_activities_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.user_activities
@@ -3664,7 +3643,7 @@ ALTER TABLE ONLY public.user_activities
 
 
 --
--- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.users
@@ -3672,7 +3651,7 @@ ALTER TABLE ONLY public.users
 
 
 --
--- Name: visits visits_pkey; Type: CONSTRAINT; Schema: public; Owner: mac
+-- Name: visits visits_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.visits
@@ -3680,875 +3659,875 @@ ALTER TABLE ONLY public.visits
 
 
 --
--- Name: by_timeline_event_criterion; Type: INDEX; Schema: public; Owner: mac
+-- Name: by_timeline_event_criterion; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX by_timeline_event_criterion ON public.timeline_event_grades USING btree (timeline_event_id, evaluation_criterion_id);
 
 
 --
--- Name: delayed_jobs_priority; Type: INDEX; Schema: public; Owner: mac
+-- Name: delayed_jobs_priority; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX delayed_jobs_priority ON public.delayed_jobs USING btree (priority, run_at);
 
 
 --
--- Name: index_active_admin_comments_on_author_type_and_author_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_active_admin_comments_on_author_type_and_author_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_active_admin_comments_on_author_type_and_author_id ON public.active_admin_comments USING btree (author_type, author_id);
 
 
 --
--- Name: index_active_admin_comments_on_namespace; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_active_admin_comments_on_namespace; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_active_admin_comments_on_namespace ON public.active_admin_comments USING btree (namespace);
 
 
 --
--- Name: index_active_admin_comments_on_resource_type_and_resource_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_active_admin_comments_on_resource_type_and_resource_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_active_admin_comments_on_resource_type_and_resource_id ON public.active_admin_comments USING btree (resource_type, resource_id);
 
 
 --
--- Name: index_active_storage_attachments_on_blob_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_active_storage_attachments_on_blob_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_active_storage_attachments_on_blob_id ON public.active_storage_attachments USING btree (blob_id);
 
 
 --
--- Name: index_active_storage_attachments_uniqueness; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_active_storage_attachments_uniqueness; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_active_storage_attachments_uniqueness ON public.active_storage_attachments USING btree (record_type, record_id, name, blob_id);
 
 
 --
--- Name: index_active_storage_blobs_on_key; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_active_storage_blobs_on_key; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_active_storage_blobs_on_key ON public.active_storage_blobs USING btree (key);
 
 
 --
--- Name: index_admin_users_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_admin_users_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_admin_users_on_user_id ON public.admin_users USING btree (user_id);
 
 
 --
--- Name: index_ahoy_events_on_time; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_ahoy_events_on_time; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_ahoy_events_on_time ON public.ahoy_events USING btree ("time");
 
 
 --
--- Name: index_ahoy_events_on_user_id_and_user_type; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_ahoy_events_on_user_id_and_user_type; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_ahoy_events_on_user_id_and_user_type ON public.ahoy_events USING btree (user_id, user_type);
 
 
 --
--- Name: index_ahoy_events_on_visit_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_ahoy_events_on_visit_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_ahoy_events_on_visit_id ON public.ahoy_events USING btree (visit_id);
 
 
 --
--- Name: index_answer_options_on_quiz_question_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_answer_options_on_quiz_question_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_answer_options_on_quiz_question_id ON public.answer_options USING btree (quiz_question_id);
 
 
 --
--- Name: index_applicants_on_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_applicants_on_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_applicants_on_course_id ON public.applicants USING btree (course_id);
 
 
 --
--- Name: index_applicants_on_email_and_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_applicants_on_email_and_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_applicants_on_email_and_course_id ON public.applicants USING btree (email, course_id);
 
 
 --
--- Name: index_applicants_on_login_token; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_applicants_on_login_token; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_applicants_on_login_token ON public.applicants USING btree (login_token);
 
 
 --
--- Name: index_bounce_reports_on_email; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_bounce_reports_on_email; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_bounce_reports_on_email ON public.bounce_reports USING btree (email);
 
 
 --
--- Name: index_certificates_on_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_certificates_on_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_certificates_on_course_id ON public.certificates USING btree (course_id);
 
 
 --
--- Name: index_coach_notes_on_archived_at; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_coach_notes_on_archived_at; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_coach_notes_on_archived_at ON public.coach_notes USING btree (archived_at);
 
 
 --
--- Name: index_coach_notes_on_author_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_coach_notes_on_author_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_coach_notes_on_author_id ON public.coach_notes USING btree (author_id);
 
 
 --
--- Name: index_coach_notes_on_student_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_coach_notes_on_student_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_coach_notes_on_student_id ON public.coach_notes USING btree (student_id);
 
 
 --
--- Name: index_colleges_on_state_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_colleges_on_state_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_colleges_on_state_id ON public.colleges USING btree (state_id);
 
 
 --
--- Name: index_colleges_on_university_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_colleges_on_university_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_colleges_on_university_id ON public.colleges USING btree (university_id);
 
 
 --
--- Name: index_communities_on_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_communities_on_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_communities_on_school_id ON public.communities USING btree (school_id);
 
 
 --
--- Name: index_community_course_connection_on_course_id_and_community_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_community_course_connection_on_course_id_and_community_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_community_course_connection_on_course_id_and_community_id ON public.community_course_connections USING btree (course_id, community_id);
 
 
 --
--- Name: index_community_course_connections_on_community_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_community_course_connections_on_community_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_community_course_connections_on_community_id ON public.community_course_connections USING btree (community_id);
 
 
 --
--- Name: index_connect_requests_on_connect_slot_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_connect_requests_on_connect_slot_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_connect_requests_on_connect_slot_id ON public.connect_requests USING btree (connect_slot_id);
 
 
 --
--- Name: index_connect_requests_on_startup_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_connect_requests_on_startup_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_connect_requests_on_startup_id ON public.connect_requests USING btree (startup_id);
 
 
 --
--- Name: index_connect_slots_on_faculty_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_connect_slots_on_faculty_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_connect_slots_on_faculty_id ON public.connect_slots USING btree (faculty_id);
 
 
 --
--- Name: index_content_blocks_on_block_type; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_content_blocks_on_block_type; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_content_blocks_on_block_type ON public.content_blocks USING btree (block_type);
 
 
 --
--- Name: index_content_blocks_on_target_version_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_content_blocks_on_target_version_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_content_blocks_on_target_version_id ON public.content_blocks USING btree (target_version_id);
 
 
 --
--- Name: index_course_authors_on_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_course_authors_on_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_course_authors_on_course_id ON public.course_authors USING btree (course_id);
 
 
 --
--- Name: index_course_authors_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_course_authors_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_course_authors_on_user_id ON public.course_authors USING btree (user_id);
 
 
 --
--- Name: index_course_exports_on_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_course_exports_on_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_course_exports_on_course_id ON public.course_exports USING btree (course_id);
 
 
 --
--- Name: index_course_exports_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_course_exports_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_course_exports_on_user_id ON public.course_exports USING btree (user_id);
 
 
 --
--- Name: index_courses_on_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_courses_on_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_courses_on_school_id ON public.courses USING btree (school_id);
 
 
 --
--- Name: index_domains_on_fqdn; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_domains_on_fqdn; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_domains_on_fqdn ON public.domains USING btree (fqdn);
 
 
 --
--- Name: index_domains_on_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_domains_on_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_domains_on_school_id ON public.domains USING btree (school_id);
 
 
 --
--- Name: index_evaluation_criteria_on_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_evaluation_criteria_on_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_evaluation_criteria_on_course_id ON public.evaluation_criteria USING btree (course_id);
 
 
 --
--- Name: index_faculty_course_enrollments_on_course_id_and_faculty_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_faculty_course_enrollments_on_course_id_and_faculty_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_faculty_course_enrollments_on_course_id_and_faculty_id ON public.faculty_course_enrollments USING btree (course_id, faculty_id);
 
 
 --
--- Name: index_faculty_course_enrollments_on_faculty_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_faculty_course_enrollments_on_faculty_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_faculty_course_enrollments_on_faculty_id ON public.faculty_course_enrollments USING btree (faculty_id);
 
 
 --
--- Name: index_faculty_on_category; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_faculty_on_category; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_faculty_on_category ON public.faculty USING btree (category);
 
 
 --
--- Name: index_faculty_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_faculty_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_faculty_on_user_id ON public.faculty USING btree (user_id);
 
 
 --
--- Name: index_faculty_startup_enrollments_on_faculty_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_faculty_startup_enrollments_on_faculty_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_faculty_startup_enrollments_on_faculty_id ON public.faculty_startup_enrollments USING btree (faculty_id);
 
 
 --
--- Name: index_faculty_startup_enrollments_on_startup_id_and_faculty_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_faculty_startup_enrollments_on_startup_id_and_faculty_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_faculty_startup_enrollments_on_startup_id_and_faculty_id ON public.faculty_startup_enrollments USING btree (startup_id, faculty_id);
 
 
 --
--- Name: index_founders_on_college_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_founders_on_college_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_founders_on_college_id ON public.founders USING btree (college_id);
 
 
 --
--- Name: index_founders_on_university_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_founders_on_university_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_founders_on_university_id ON public.founders USING btree (university_id);
 
 
 --
--- Name: index_founders_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_founders_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_founders_on_user_id ON public.founders USING btree (user_id);
 
 
 --
--- Name: index_issued_certificates_on_certificate_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_issued_certificates_on_certificate_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_issued_certificates_on_certificate_id ON public.issued_certificates USING btree (certificate_id);
 
 
 --
--- Name: index_issued_certificates_on_serial_number; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_issued_certificates_on_serial_number; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_issued_certificates_on_serial_number ON public.issued_certificates USING btree (serial_number);
 
 
 --
--- Name: index_issued_certificates_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_issued_certificates_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_issued_certificates_on_user_id ON public.issued_certificates USING btree (user_id);
 
 
 --
--- Name: index_leaderboard_entries_on_founder_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_leaderboard_entries_on_founder_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_leaderboard_entries_on_founder_id ON public.leaderboard_entries USING btree (founder_id);
 
 
 --
--- Name: index_leaderboard_entries_on_founder_id_and_period; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_leaderboard_entries_on_founder_id_and_period; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_leaderboard_entries_on_founder_id_and_period ON public.leaderboard_entries USING btree (founder_id, period_from, period_to);
 
 
 --
--- Name: index_levels_on_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_levels_on_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_levels_on_course_id ON public.levels USING btree (course_id);
 
 
 --
--- Name: index_levels_on_number_and_course_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_levels_on_number_and_course_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_levels_on_number_and_course_id ON public.levels USING btree (number, course_id);
 
 
 --
--- Name: index_markdown_attachments_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_markdown_attachments_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_markdown_attachments_on_user_id ON public.markdown_attachments USING btree (user_id);
 
 
 --
--- Name: index_platform_feedback_on_founder_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_platform_feedback_on_founder_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_platform_feedback_on_founder_id ON public.platform_feedback USING btree (founder_id);
 
 
 --
--- Name: index_post_likes_on_post_id_and_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_post_likes_on_post_id_and_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_post_likes_on_post_id_and_user_id ON public.post_likes USING btree (post_id, user_id);
 
 
 --
--- Name: index_post_likes_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_post_likes_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_post_likes_on_user_id ON public.post_likes USING btree (user_id);
 
 
 --
--- Name: index_posts_on_archiver_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_posts_on_archiver_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_posts_on_archiver_id ON public.posts USING btree (archiver_id);
 
 
 --
--- Name: index_posts_on_creator_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_posts_on_creator_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_posts_on_creator_id ON public.posts USING btree (creator_id);
 
 
 --
--- Name: index_posts_on_editor_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_posts_on_editor_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_posts_on_editor_id ON public.posts USING btree (editor_id);
 
 
 --
--- Name: index_posts_on_post_number_and_topic_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_posts_on_post_number_and_topic_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_posts_on_post_number_and_topic_id ON public.posts USING btree (post_number, topic_id);
 
 
 --
--- Name: index_posts_on_reply_to_post_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_posts_on_reply_to_post_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_posts_on_reply_to_post_id ON public.posts USING btree (reply_to_post_id);
 
 
 --
--- Name: index_posts_on_topic_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_posts_on_topic_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_posts_on_topic_id ON public.posts USING btree (topic_id);
 
 
 --
--- Name: index_prospective_applicants_on_college_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_prospective_applicants_on_college_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_prospective_applicants_on_college_id ON public.prospective_applicants USING btree (college_id);
 
 
 --
--- Name: index_public_slack_messages_on_founder_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_public_slack_messages_on_founder_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_public_slack_messages_on_founder_id ON public.public_slack_messages USING btree (founder_id);
 
 
 --
--- Name: index_quiz_questions_on_correct_answer_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_quiz_questions_on_correct_answer_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_quiz_questions_on_correct_answer_id ON public.quiz_questions USING btree (correct_answer_id);
 
 
 --
--- Name: index_quiz_questions_on_quiz_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_quiz_questions_on_quiz_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_quiz_questions_on_quiz_id ON public.quiz_questions USING btree (quiz_id);
 
 
 --
--- Name: index_quizzes_on_target_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_quizzes_on_target_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_quizzes_on_target_id ON public.quizzes USING btree (target_id);
 
 
 --
--- Name: index_resource_versions_on_versionable_type_and_versionable_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_resource_versions_on_versionable_type_and_versionable_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_resource_versions_on_versionable_type_and_versionable_id ON public.resource_versions USING btree (versionable_type, versionable_id);
 
 
 --
--- Name: index_resources_on_archived; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_resources_on_archived; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_resources_on_archived ON public.resources USING btree (archived);
 
 
 --
--- Name: index_resources_on_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_resources_on_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_resources_on_school_id ON public.resources USING btree (school_id);
 
 
 --
--- Name: index_resources_on_slug; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_resources_on_slug; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_resources_on_slug ON public.resources USING btree (slug);
 
 
 --
--- Name: index_school_admins_on_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_school_admins_on_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_school_admins_on_school_id ON public.school_admins USING btree (school_id);
 
 
 --
--- Name: index_school_admins_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_school_admins_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_school_admins_on_user_id ON public.school_admins USING btree (user_id);
 
 
 --
--- Name: index_school_admins_on_user_id_and_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_school_admins_on_user_id_and_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_school_admins_on_user_id_and_school_id ON public.school_admins USING btree (user_id, school_id);
 
 
 --
--- Name: index_school_links_on_school_id_and_kind; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_school_links_on_school_id_and_kind; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_school_links_on_school_id_and_kind ON public.school_links USING btree (school_id, kind);
 
 
 --
--- Name: index_school_strings_on_school_id_and_key; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_school_strings_on_school_id_and_key; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_school_strings_on_school_id_and_key ON public.school_strings USING btree (school_id, key);
 
 
 --
--- Name: index_shortened_urls_on_owner_id_and_owner_type; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_shortened_urls_on_owner_id_and_owner_type; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_shortened_urls_on_owner_id_and_owner_type ON public.shortened_urls USING btree (owner_id, owner_type);
 
 
 --
--- Name: index_shortened_urls_on_unique_key; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_shortened_urls_on_unique_key; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_shortened_urls_on_unique_key ON public.shortened_urls USING btree (unique_key);
 
 
 --
--- Name: index_shortened_urls_on_url; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_shortened_urls_on_url; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_shortened_urls_on_url ON public.shortened_urls USING btree (url);
 
 
 --
--- Name: index_startup_feedback_on_faculty_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_startup_feedback_on_faculty_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_startup_feedback_on_faculty_id ON public.startup_feedback USING btree (faculty_id);
 
 
 --
--- Name: index_startup_feedback_on_timeline_event_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_startup_feedback_on_timeline_event_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_startup_feedback_on_timeline_event_id ON public.startup_feedback USING btree (timeline_event_id);
 
 
 --
--- Name: index_startups_on_level_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_startups_on_level_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_startups_on_level_id ON public.startups USING btree (level_id);
 
 
 --
--- Name: index_startups_on_slug; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_startups_on_slug; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_startups_on_slug ON public.startups USING btree (slug);
 
 
 --
--- Name: index_taggings_on_context; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_taggings_on_context; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_taggings_on_context ON public.taggings USING btree (context);
 
 
 --
--- Name: index_taggings_on_tag_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_taggings_on_tag_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_taggings_on_tag_id ON public.taggings USING btree (tag_id);
 
 
 --
--- Name: index_taggings_on_taggable_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_taggings_on_taggable_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_taggings_on_taggable_id ON public.taggings USING btree (taggable_id);
 
 
 --
--- Name: index_taggings_on_taggable_id_and_taggable_type_and_context; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_taggings_on_taggable_id_and_taggable_type_and_context; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_taggings_on_taggable_id_and_taggable_type_and_context ON public.taggings USING btree (taggable_id, taggable_type, context);
 
 
 --
--- Name: index_taggings_on_taggable_type; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_taggings_on_taggable_type; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_taggings_on_taggable_type ON public.taggings USING btree (taggable_type);
 
 
 --
--- Name: index_taggings_on_tagger_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_taggings_on_tagger_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_taggings_on_tagger_id ON public.taggings USING btree (tagger_id);
 
 
 --
--- Name: index_taggings_on_tagger_id_and_tagger_type; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_taggings_on_tagger_id_and_tagger_type; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_taggings_on_tagger_id_and_tagger_type ON public.taggings USING btree (tagger_id, tagger_type);
 
 
 --
--- Name: index_tags_on_name; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_tags_on_name; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_tags_on_name ON public.tags USING btree (name);
 
 
 --
--- Name: index_target_evaluation_criteria_on_evaluation_criterion_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_evaluation_criteria_on_evaluation_criterion_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_evaluation_criteria_on_evaluation_criterion_id ON public.target_evaluation_criteria USING btree (evaluation_criterion_id);
 
 
 --
--- Name: index_target_evaluation_criteria_on_target_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_evaluation_criteria_on_target_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_evaluation_criteria_on_target_id ON public.target_evaluation_criteria USING btree (target_id);
 
 
 --
--- Name: index_target_groups_on_level_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_groups_on_level_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_groups_on_level_id ON public.target_groups USING btree (level_id);
 
 
 --
--- Name: index_target_groups_on_sort_index; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_groups_on_sort_index; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_groups_on_sort_index ON public.target_groups USING btree (sort_index);
 
 
 --
--- Name: index_target_prerequisites_on_prerequisite_target_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_prerequisites_on_prerequisite_target_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_prerequisites_on_prerequisite_target_id ON public.target_prerequisites USING btree (prerequisite_target_id);
 
 
 --
--- Name: index_target_prerequisites_on_target_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_prerequisites_on_target_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_prerequisites_on_target_id ON public.target_prerequisites USING btree (target_id);
 
 
 --
--- Name: index_target_resources_on_resource_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_resources_on_resource_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_resources_on_resource_id ON public.target_resources USING btree (resource_id);
 
 
 --
--- Name: index_target_resources_on_target_id_and_resource_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_resources_on_target_id_and_resource_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_target_resources_on_target_id_and_resource_id ON public.target_resources USING btree (target_id, resource_id);
 
 
 --
--- Name: index_target_versions_on_target_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_target_versions_on_target_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_target_versions_on_target_id ON public.target_versions USING btree (target_id);
 
 
 --
--- Name: index_targets_on_archived; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_targets_on_archived; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_targets_on_archived ON public.targets USING btree (archived);
 
 
 --
--- Name: index_targets_on_faculty_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_targets_on_faculty_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_targets_on_faculty_id ON public.targets USING btree (faculty_id);
 
 
 --
--- Name: index_targets_on_session_at; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_targets_on_session_at; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_targets_on_session_at ON public.targets USING btree (session_at);
 
 
 --
--- Name: index_text_versions_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_text_versions_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_text_versions_on_user_id ON public.text_versions USING btree (user_id);
 
 
 --
--- Name: index_text_versions_on_versionable_type_and_versionable_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_text_versions_on_versionable_type_and_versionable_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_text_versions_on_versionable_type_and_versionable_id ON public.text_versions USING btree (versionable_type, versionable_id);
 
 
 --
--- Name: index_timeline_event_files_on_timeline_event_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_timeline_event_files_on_timeline_event_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_timeline_event_files_on_timeline_event_id ON public.timeline_event_files USING btree (timeline_event_id);
 
 
 --
--- Name: index_timeline_event_grades_on_evaluation_criterion_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_timeline_event_grades_on_evaluation_criterion_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_timeline_event_grades_on_evaluation_criterion_id ON public.timeline_event_grades USING btree (evaluation_criterion_id);
 
 
 --
--- Name: index_timeline_event_grades_on_timeline_event_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_timeline_event_grades_on_timeline_event_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_timeline_event_grades_on_timeline_event_id ON public.timeline_event_grades USING btree (timeline_event_id);
 
 
 --
--- Name: index_timeline_event_owners_on_founder_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_timeline_event_owners_on_founder_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_timeline_event_owners_on_founder_id ON public.timeline_event_owners USING btree (founder_id);
 
 
 --
--- Name: index_timeline_event_owners_on_timeline_event_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_timeline_event_owners_on_timeline_event_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_timeline_event_owners_on_timeline_event_id ON public.timeline_event_owners USING btree (timeline_event_id);
 
 
 --
--- Name: index_topics_on_community_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_topics_on_community_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_topics_on_community_id ON public.topics USING btree (community_id);
 
 
 --
--- Name: index_topics_on_target_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_topics_on_target_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_topics_on_target_id ON public.topics USING btree (target_id);
 
 
 --
--- Name: index_universities_on_state_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_universities_on_state_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_universities_on_state_id ON public.universities USING btree (state_id);
 
 
 --
--- Name: index_user_activities_on_user_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_user_activities_on_user_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_user_activities_on_user_id ON public.user_activities USING btree (user_id);
 
 
 --
--- Name: index_users_on_email_and_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_users_on_email_and_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_users_on_email_and_school_id ON public.users USING btree (email, school_id);
 
 
 --
--- Name: index_users_on_reset_password_token; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_users_on_reset_password_token; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX index_users_on_reset_password_token ON public.users USING btree (reset_password_token);
 
 
 --
--- Name: index_users_on_school_id; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_users_on_school_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_users_on_school_id ON public.users USING btree (school_id);
 
 
 --
--- Name: index_visits_on_user_id_and_user_type; Type: INDEX; Schema: public; Owner: mac
+-- Name: index_visits_on_user_id_and_user_type; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX index_visits_on_user_id_and_user_type ON public.visits USING btree (user_id, user_type);
 
 
 --
--- Name: taggings_idx; Type: INDEX; Schema: public; Owner: mac
+-- Name: taggings_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX taggings_idx ON public.taggings USING btree (tag_id, taggable_id, taggable_type, context, tagger_id, tagger_type);
 
 
 --
--- Name: taggings_idy; Type: INDEX; Schema: public; Owner: mac
+-- Name: taggings_idy; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX taggings_idy ON public.taggings USING btree (taggable_id, taggable_type, tagger_id, context);
 
 
 --
--- Name: unique_data_migrations; Type: INDEX; Schema: public; Owner: mac
+-- Name: unique_data_migrations; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX unique_data_migrations ON public.data_migrations USING btree (version);
 
 
 --
--- Name: founders fk_rails_0066a6b9d3; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: founders fk_rails_0066a6b9d3; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.founders
@@ -4556,7 +4535,7 @@ ALTER TABLE ONLY public.founders
 
 
 --
--- Name: connect_requests fk_rails_04405fdc41; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: connect_requests fk_rails_04405fdc41; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.connect_requests
@@ -4564,7 +4543,7 @@ ALTER TABLE ONLY public.connect_requests
 
 
 --
--- Name: startup_feedback fk_rails_0441f728b8; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: startup_feedback fk_rails_0441f728b8; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.startup_feedback
@@ -4572,7 +4551,7 @@ ALTER TABLE ONLY public.startup_feedback
 
 
 --
--- Name: leaderboard_entries fk_rails_04e22c1259; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: leaderboard_entries fk_rails_04e22c1259; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.leaderboard_entries
@@ -4580,7 +4559,7 @@ ALTER TABLE ONLY public.leaderboard_entries
 
 
 --
--- Name: posts fk_rails_08c1eddbe0; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: posts fk_rails_08c1eddbe0; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.posts
@@ -4588,7 +4567,7 @@ ALTER TABLE ONLY public.posts
 
 
 --
--- Name: answer_options fk_rails_1531478821; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: answer_options fk_rails_1531478821; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.answer_options
@@ -4596,7 +4575,7 @@ ALTER TABLE ONLY public.answer_options
 
 
 --
--- Name: community_course_connections fk_rails_23a3259f0e; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: community_course_connections fk_rails_23a3259f0e; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.community_course_connections
@@ -4604,7 +4583,7 @@ ALTER TABLE ONLY public.community_course_connections
 
 
 --
--- Name: markdown_attachments fk_rails_306333d224; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: markdown_attachments fk_rails_306333d224; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.markdown_attachments
@@ -4612,7 +4591,7 @@ ALTER TABLE ONLY public.markdown_attachments
 
 
 --
--- Name: topics fk_rails_385afaa68c; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: topics fk_rails_385afaa68c; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.topics
@@ -4620,7 +4599,7 @@ ALTER TABLE ONLY public.topics
 
 
 --
--- Name: school_admins fk_rails_4a2a343dbc; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: school_admins fk_rails_4a2a343dbc; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_admins
@@ -4628,7 +4607,7 @@ ALTER TABLE ONLY public.school_admins
 
 
 --
--- Name: certificates fk_rails_4affdaec3e; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: certificates fk_rails_4affdaec3e; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.certificates
@@ -4636,7 +4615,7 @@ ALTER TABLE ONLY public.certificates
 
 
 --
--- Name: communities fk_rails_4b8f0bd893; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: communities fk_rails_4b8f0bd893; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.communities
@@ -4644,7 +4623,7 @@ ALTER TABLE ONLY public.communities
 
 
 --
--- Name: issued_certificates fk_rails_539d702198; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: issued_certificates fk_rails_539d702198; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.issued_certificates
@@ -4652,7 +4631,7 @@ ALTER TABLE ONLY public.issued_certificates
 
 
 --
--- Name: school_links fk_rails_551faa9777; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: school_links fk_rails_551faa9777; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_links
@@ -4660,7 +4639,7 @@ ALTER TABLE ONLY public.school_links
 
 
 --
--- Name: user_activities fk_rails_56e545161c; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: user_activities fk_rails_56e545161c; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.user_activities
@@ -4668,7 +4647,7 @@ ALTER TABLE ONLY public.user_activities
 
 
 --
--- Name: quizzes fk_rails_5f5df25460; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: quizzes fk_rails_5f5df25460; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.quizzes
@@ -4676,7 +4655,7 @@ ALTER TABLE ONLY public.quizzes
 
 
 --
--- Name: startup_feedback fk_rails_60705e3e6e; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: startup_feedback fk_rails_60705e3e6e; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.startup_feedback
@@ -4684,7 +4663,7 @@ ALTER TABLE ONLY public.startup_feedback
 
 
 --
--- Name: target_groups fk_rails_68e7c56696; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_groups fk_rails_68e7c56696; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_groups
@@ -4692,7 +4671,7 @@ ALTER TABLE ONLY public.target_groups
 
 
 --
--- Name: course_exports fk_rails_6b435e4656; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: course_exports fk_rails_6b435e4656; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_exports
@@ -4700,7 +4679,7 @@ ALTER TABLE ONLY public.course_exports
 
 
 --
--- Name: target_versions fk_rails_6cc72128ba; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_versions fk_rails_6cc72128ba; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_versions
@@ -4708,7 +4687,7 @@ ALTER TABLE ONLY public.target_versions
 
 
 --
--- Name: posts fk_rails_70d0b6486a; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: posts fk_rails_70d0b6486a; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.posts
@@ -4716,7 +4695,7 @@ ALTER TABLE ONLY public.posts
 
 
 --
--- Name: connect_requests fk_rails_747fd9ee5a; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: connect_requests fk_rails_747fd9ee5a; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.connect_requests
@@ -4724,7 +4703,7 @@ ALTER TABLE ONLY public.connect_requests
 
 
 --
--- Name: faculty_startup_enrollments fk_rails_7dd48e645b; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: faculty_startup_enrollments fk_rails_7dd48e645b; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_startup_enrollments
@@ -4732,7 +4711,7 @@ ALTER TABLE ONLY public.faculty_startup_enrollments
 
 
 --
--- Name: faculty_course_enrollments fk_rails_7f37a352c7; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: faculty_course_enrollments fk_rails_7f37a352c7; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_course_enrollments
@@ -4740,7 +4719,7 @@ ALTER TABLE ONLY public.faculty_course_enrollments
 
 
 --
--- Name: target_resources fk_rails_8008d91332; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_resources fk_rails_8008d91332; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_resources
@@ -4748,7 +4727,7 @@ ALTER TABLE ONLY public.target_resources
 
 
 --
--- Name: quiz_questions fk_rails_8aeeccde35; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: quiz_questions fk_rails_8aeeccde35; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.quiz_questions
@@ -4756,7 +4735,7 @@ ALTER TABLE ONLY public.quiz_questions
 
 
 --
--- Name: startups fk_rails_9778445529; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: startups fk_rails_9778445529; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.startups
@@ -4764,7 +4743,7 @@ ALTER TABLE ONLY public.startups
 
 
 --
--- Name: faculty_startup_enrollments fk_rails_a2ecf6226c; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: faculty_startup_enrollments fk_rails_a2ecf6226c; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_startup_enrollments
@@ -4772,7 +4751,7 @@ ALTER TABLE ONLY public.faculty_startup_enrollments
 
 
 --
--- Name: school_admins fk_rails_ad83b2aa73; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: school_admins fk_rails_ad83b2aa73; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_admins
@@ -4780,7 +4759,7 @@ ALTER TABLE ONLY public.school_admins
 
 
 --
--- Name: courses fk_rails_adf7d91583; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: courses fk_rails_adf7d91583; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.courses
@@ -4788,7 +4767,7 @@ ALTER TABLE ONLY public.courses
 
 
 --
--- Name: community_course_connections fk_rails_b0d8aa657f; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: community_course_connections fk_rails_b0d8aa657f; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.community_course_connections
@@ -4796,7 +4775,7 @@ ALTER TABLE ONLY public.community_course_connections
 
 
 --
--- Name: target_evaluation_criteria fk_rails_b117456f32; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_evaluation_criteria fk_rails_b117456f32; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_evaluation_criteria
@@ -4804,7 +4783,7 @@ ALTER TABLE ONLY public.target_evaluation_criteria
 
 
 --
--- Name: target_resources fk_rails_b515a4aa50; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_resources fk_rails_b515a4aa50; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_resources
@@ -4812,7 +4791,7 @@ ALTER TABLE ONLY public.target_resources
 
 
 --
--- Name: timeline_event_files fk_rails_bedd6f7432; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: timeline_event_files fk_rails_bedd6f7432; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_event_files
@@ -4820,7 +4799,7 @@ ALTER TABLE ONLY public.timeline_event_files
 
 
 --
--- Name: course_exports fk_rails_bf1979272f; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: course_exports fk_rails_bf1979272f; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_exports
@@ -4828,7 +4807,7 @@ ALTER TABLE ONLY public.course_exports
 
 
 --
--- Name: active_storage_attachments fk_rails_c3b3935057; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: active_storage_attachments fk_rails_c3b3935057; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.active_storage_attachments
@@ -4836,7 +4815,7 @@ ALTER TABLE ONLY public.active_storage_attachments
 
 
 --
--- Name: admin_users fk_rails_c4f75db4e4; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: admin_users fk_rails_c4f75db4e4; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.admin_users
@@ -4844,7 +4823,7 @@ ALTER TABLE ONLY public.admin_users
 
 
 --
--- Name: quiz_questions fk_rails_c723d3feef; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: quiz_questions fk_rails_c723d3feef; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.quiz_questions
@@ -4852,7 +4831,7 @@ ALTER TABLE ONLY public.quiz_questions
 
 
 --
--- Name: school_strings fk_rails_cf2944d2e5; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: school_strings fk_rails_cf2944d2e5; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.school_strings
@@ -4860,7 +4839,7 @@ ALTER TABLE ONLY public.school_strings
 
 
 --
--- Name: domains fk_rails_cfd32a1ccc; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: domains fk_rails_cfd32a1ccc; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.domains
@@ -4868,7 +4847,7 @@ ALTER TABLE ONLY public.domains
 
 
 --
--- Name: faculty_course_enrollments fk_rails_d118bb40e4; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: faculty_course_enrollments fk_rails_d118bb40e4; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faculty_course_enrollments
@@ -4876,7 +4855,7 @@ ALTER TABLE ONLY public.faculty_course_enrollments
 
 
 --
--- Name: connect_slots fk_rails_d2126a0b97; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: connect_slots fk_rails_d2126a0b97; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.connect_slots
@@ -4884,7 +4863,7 @@ ALTER TABLE ONLY public.connect_slots
 
 
 --
--- Name: founders fk_rails_d61facdaac; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: founders fk_rails_d61facdaac; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.founders
@@ -4892,7 +4871,7 @@ ALTER TABLE ONLY public.founders
 
 
 --
--- Name: course_authors fk_rails_dcac0ae302; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: course_authors fk_rails_dcac0ae302; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_authors
@@ -4900,7 +4879,7 @@ ALTER TABLE ONLY public.course_authors
 
 
 --
--- Name: levels fk_rails_e397b0035d; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: levels fk_rails_e397b0035d; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.levels
@@ -4908,7 +4887,7 @@ ALTER TABLE ONLY public.levels
 
 
 --
--- Name: users fk_rails_e7d0538b2c; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: users fk_rails_e7d0538b2c; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.users
@@ -4916,7 +4895,7 @@ ALTER TABLE ONLY public.users
 
 
 --
--- Name: timeline_events fk_rails_ec87f2b4bf; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: timeline_events fk_rails_ec87f2b4bf; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.timeline_events
@@ -4924,7 +4903,7 @@ ALTER TABLE ONLY public.timeline_events
 
 
 --
--- Name: course_authors fk_rails_eec0f30346; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: course_authors fk_rails_eec0f30346; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.course_authors
@@ -4932,7 +4911,7 @@ ALTER TABLE ONLY public.course_authors
 
 
 --
--- Name: issued_certificates fk_rails_f999b73926; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: issued_certificates fk_rails_f999b73926; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.issued_certificates
@@ -4940,7 +4919,7 @@ ALTER TABLE ONLY public.issued_certificates
 
 
 --
--- Name: target_evaluation_criteria fk_rails_fa032f8917; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: target_evaluation_criteria fk_rails_fa032f8917; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.target_evaluation_criteria
@@ -4948,7 +4927,7 @@ ALTER TABLE ONLY public.target_evaluation_criteria
 
 
 --
--- Name: applicants fk_rails_fcb549781c; Type: FK CONSTRAINT; Schema: public; Owner: mac
+-- Name: applicants fk_rails_fcb549781c; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.applicants

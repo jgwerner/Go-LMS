@@ -1,0 +1,7 @@
+development:
+  dialect: {{envOr "STORAGE_HANDLERNAME" "postgres"}}
+  database: {{envOr "STORAGE_DATABASE" "go_lms"}}
+  user: {{envOr "STORAGE_DBUSER" "postgres"}}
+  password: {{envOr "USER_PASSWORD" "testing1234"}}
+  host: {{envOr "STORAGE_HOST" "127.0.0.1"}}
+  pool: {{envOr "CONNECTION_POOL" "5"}}
