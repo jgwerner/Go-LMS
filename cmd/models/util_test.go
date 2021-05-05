@@ -44,7 +44,7 @@ func ConnectToTestDatabase() (*gorm.DB, error) {
 	if err != nil {
 		return nil, errors.Wrapf(err, "Error loading database configuration")
 	}
-	dbConfig.Storage.Database = "go_lms_test"
+	dbConfig.Storage.Database = "go_lms"
 	db, err := database.Initialize(dbConfig.Storage)
 	if err != nil {
 		return nil, err
