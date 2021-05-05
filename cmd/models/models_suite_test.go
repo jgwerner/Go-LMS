@@ -7,6 +7,7 @@ import (
 
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
+	"github.com/pkg/errors"
 )
 
 func TestModels(t *testing.T) {
@@ -20,7 +21,11 @@ var _ = Describe("Configuration", func() {
 	})
 
 	BeforeSuite(func() {
-		db := ConnectToTestDatabase()
+		db, err := ConnectToTestDatabase()
+		if err != nil {
+			e := errors.Wrapf(err, "models_suite_test: Connecting to db")
+			Fail(e.Error())
+		}
 		migrations.Migrate(db)
 	})
 })

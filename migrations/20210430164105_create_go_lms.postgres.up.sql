@@ -1,4 +1,3 @@
-
 CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public;
 
 
@@ -16,7 +15,6 @@ COMMENT ON EXTENSION citext IS 'data type for case-insensitive character strings
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements WITH SCHEMA public;
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
 --
 -- Name: EXTENSION pg_stat_statements; Type: COMMENT; Schema: -; Owner: 
 --
