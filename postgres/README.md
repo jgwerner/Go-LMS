@@ -7,4 +7,4 @@ You can make migrations via gobuffalo package (soda)
 ```make db``` - It create database **go_lms**
 ```make test_db``` - It also create database with name **go_lms_test** *will be removed in the future*
 ```make clean``` - It drops db *without*  removing a container
-```make purge``` - It stop and completely removes container
+```make purge``` - It stop and completely remove a container
