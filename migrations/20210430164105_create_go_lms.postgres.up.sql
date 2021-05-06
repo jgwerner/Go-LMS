@@ -45,7 +45,7 @@ SET default_table_access_method = heap;
 --
 
 CREATE TABLE public.active_admin_comments (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     namespace character varying,
     body text,
     resource_type character varying NOT NULL,
@@ -53,7 +53,7 @@ CREATE TABLE public.active_admin_comments (
     author_type character varying,
     created_at timestamp without time zone,
     updated_at timestamp without time zone,
-    resource_id integer NOT NULL
+    resource_id uuid NOT NULL
 );
 
 
@@ -86,11 +86,11 @@ ALTER SEQUENCE public.active_admin_comments_id_seq OWNED BY public.active_admin_
 --
 
 CREATE TABLE public.active_storage_attachments (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying NOT NULL,
     record_type character varying NOT NULL,
     record_id bigint NOT NULL,
-    blob_id bigint NOT NULL,
+    blob_id uuid NOT NULL,
     created_at timestamp without time zone NOT NULL
 );
 
@@ -123,7 +123,7 @@ ALTER SEQUENCE public.active_storage_attachments_id_seq OWNED BY public.active_s
 --
 
 CREATE TABLE public.active_storage_blobs (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     key character varying NOT NULL,
     filename character varying NOT NULL,
     content_type character varying,
@@ -162,12 +162,12 @@ ALTER SEQUENCE public.active_storage_blobs_id_seq OWNED BY public.active_storage
 --
 
 CREATE TABLE public.admin_users (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     created_at timestamp without time zone,
     updated_at timestamp without time zone,
     username character varying,
     fullname character varying,
-    user_id integer,
+    user_id uuid,
     email character varying
 );
 
@@ -203,7 +203,7 @@ ALTER SEQUENCE public.admin_users_id_seq OWNED BY public.admin_users.id;
 CREATE TABLE public.ahoy_events (
     id uuid NOT NULL,
     visit_id uuid,
-    user_id integer,
+    user_id uuid,
     user_type character varying,
     name character varying,
     properties jsonb,
@@ -218,8 +218,8 @@ ALTER TABLE public.ahoy_events OWNER TO postgres;
 --
 
 CREATE TABLE public.answer_options (
-    id bigint NOT NULL,
-    quiz_question_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    quiz_question_id uuid,
     value text,
     hint text,
     created_at timestamp without time zone NOT NULL,
@@ -255,12 +255,12 @@ ALTER SEQUENCE public.answer_options_id_seq OWNED BY public.answer_options.id;
 --
 
 CREATE TABLE public.applicants (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     email character varying,
     name character varying,
     login_token character varying,
     login_mail_sent_at timestamp without time zone,
-    course_id bigint,
+    course_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -308,7 +308,7 @@ ALTER TABLE public.ar_internal_metadata OWNER TO postgres;
 --
 
 CREATE TABLE public.bounce_reports (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     email public.citext NOT NULL,
     bounce_type character varying NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
@@ -344,8 +344,8 @@ ALTER SEQUENCE public.bounce_reports_id_seq OWNED BY public.bounce_reports.id;
 --
 
 CREATE TABLE public.certificates (
-    id bigint NOT NULL,
-    course_id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    course_id uuid NOT NULL,
     qr_corner character varying NOT NULL,
     qr_scale integer NOT NULL,
     name_offset_top integer NOT NULL,
@@ -385,7 +385,7 @@ ALTER SEQUENCE public.certificates_id_seq OWNED BY public.certificates.id;
 --
 
 CREATE TABLE public.coach_notes (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     author_id bigint,
     student_id bigint,
     note text,
@@ -423,7 +423,7 @@ ALTER SEQUENCE public.coach_notes_id_seq OWNED BY public.coach_notes.id;
 --
 
 CREATE TABLE public.colleges (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     also_known_as character varying,
     city character varying,
@@ -464,10 +464,10 @@ ALTER SEQUENCE public.colleges_id_seq OWNED BY public.colleges.id;
 --
 
 CREATE TABLE public.communities (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     target_linkable boolean DEFAULT false,
-    school_id bigint,
+    school_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -501,9 +501,9 @@ ALTER SEQUENCE public.communities_id_seq OWNED BY public.communities.id;
 --
 
 CREATE TABLE public.community_course_connections (
-    id bigint NOT NULL,
-    community_id bigint,
-    course_id bigint
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    community_id uuid,
+    course_id uuid
 );
 
 
@@ -535,9 +535,9 @@ ALTER SEQUENCE public.community_course_connections_id_seq OWNED BY public.commun
 --
 
 CREATE TABLE public.connect_requests (
-    id integer NOT NULL,
-    connect_slot_id integer,
-    startup_id integer,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    connect_slot_id uuid,
+    startup_id uuid,
     questions text,
     status character varying,
     meeting_link character varying,
@@ -581,8 +581,8 @@ ALTER SEQUENCE public.connect_requests_id_seq OWNED BY public.connect_requests.i
 --
 
 CREATE TABLE public.connect_slots (
-    id integer NOT NULL,
-    faculty_id integer,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    faculty_id uuid,
     slot_at timestamp without time zone,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
@@ -618,7 +618,7 @@ ALTER SEQUENCE public.connect_slots_id_seq OWNED BY public.connect_slots.id;
 --
 
 CREATE TABLE public.content_blocks (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     block_type character varying,
     content json,
     created_at timestamp without time zone NOT NULL,
@@ -656,9 +656,9 @@ ALTER SEQUENCE public.content_blocks_id_seq OWNED BY public.content_blocks.id;
 --
 
 CREATE TABLE public.course_authors (
-    id bigint NOT NULL,
-    user_id bigint,
-    course_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    user_id uuid,
+    course_id uuid,
     exited boolean,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
@@ -693,9 +693,9 @@ ALTER SEQUENCE public.course_authors_id_seq OWNED BY public.course_authors.id;
 --
 
 CREATE TABLE public.course_exports (
-    id bigint NOT NULL,
-    user_id bigint,
-    course_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    user_id uuid,
+    course_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     reviewed_only boolean DEFAULT false,
@@ -732,11 +732,11 @@ ALTER SEQUENCE public.course_exports_id_seq OWNED BY public.course_exports.id;
 --
 
 CREATE TABLE public.courses (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
-    school_id bigint,
+    school_id uuid,
     ends_at timestamp without time zone,
     description character varying,
     enable_leaderboard boolean DEFAULT false,
@@ -788,7 +788,7 @@ ALTER TABLE public.data_migrations OWNER TO postgres;
 --
 
 CREATE TABLE public.delayed_jobs (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     priority integer DEFAULT 0 NOT NULL,
     attempts integer DEFAULT 0 NOT NULL,
     handler text NOT NULL,
@@ -832,8 +832,8 @@ ALTER SEQUENCE public.delayed_jobs_id_seq OWNED BY public.delayed_jobs.id;
 --
 
 CREATE TABLE public.domains (
-    id bigint NOT NULL,
-    school_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    school_id uuid,
     fqdn character varying,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
@@ -869,11 +869,11 @@ ALTER SEQUENCE public.domains_id_seq OWNED BY public.domains.id;
 --
 
 CREATE TABLE public.evaluation_criteria (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     name character varying,
-    course_id bigint,
+    course_id uuid,
     max_grade integer,
     pass_grade integer,
     grade_labels jsonb
@@ -908,7 +908,7 @@ ALTER SEQUENCE public.evaluation_criteria_id_seq OWNED BY public.evaluation_crit
 --
 
 CREATE TABLE public.faculty (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     category character varying,
     sort_index integer,
     created_at timestamp without time zone NOT NULL,
@@ -920,7 +920,7 @@ CREATE TABLE public.faculty (
     compensation character varying,
     slack_username character varying,
     slack_user_id character varying,
-    user_id bigint,
+    user_id uuid,
     public boolean DEFAULT false,
     connect_link character varying,
     notify_for_submission boolean DEFAULT false,
@@ -935,9 +935,9 @@ ALTER TABLE public.faculty OWNER TO postgres;
 --
 
 CREATE TABLE public.faculty_course_enrollments (
-    id bigint NOT NULL,
-    faculty_id bigint,
-    course_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    faculty_id uuid,
+    course_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -993,9 +993,9 @@ ALTER SEQUENCE public.faculty_id_seq OWNED BY public.faculty.id;
 --
 
 CREATE TABLE public.faculty_startup_enrollments (
-    id bigint NOT NULL,
-    faculty_id bigint,
-    startup_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    faculty_id uuid,
+    startup_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -1029,7 +1029,7 @@ ALTER SEQUENCE public.faculty_startup_enrollments_id_seq OWNED BY public.faculty
 --
 
 CREATE TABLE public.features (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     key character varying,
     value character varying,
     created_at timestamp without time zone,
@@ -1066,7 +1066,7 @@ ALTER SEQUENCE public.features_id_seq OWNED BY public.features.id;
 --
 
 CREATE TABLE public.founders (
-    id integer NOT NULL,
+    id uuid NOT NULL,
     created_at timestamp without time zone,
     updated_at timestamp without time zone,
     startup_id integer,
@@ -1075,8 +1075,8 @@ CREATE TABLE public.founders (
     university_id integer,
     roles character varying,
     slack_user_id character varying,
-    user_id integer,
-    college_id integer,
+    user_id uuid,
+    college_id uuid,
     dashboard_toured boolean,
     college_text character varying,
     resume_file_id integer,
@@ -1114,9 +1114,9 @@ ALTER SEQUENCE public.founders_id_seq OWNED BY public.founders.id;
 --
 
 CREATE TABLE public.issued_certificates (
-    id bigint NOT NULL,
-    certificate_id bigint NOT NULL,
-    user_id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    certificate_id uuid NOT NULL,
+    user_id uuid NOT NULL,
     name character varying NOT NULL,
     serial_number public.citext NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
@@ -1152,8 +1152,8 @@ ALTER SEQUENCE public.issued_certificates_id_seq OWNED BY public.issued_certific
 --
 
 CREATE TABLE public.leaderboard_entries (
-    id bigint NOT NULL,
-    founder_id bigint,
+    id uuid NOT NULL,
+    founder_id uuid,
     period_from timestamp without time zone NOT NULL,
     period_to timestamp without time zone NOT NULL,
     score integer NOT NULL,
@@ -1190,14 +1190,14 @@ ALTER SEQUENCE public.leaderboard_entries_id_seq OWNED BY public.leaderboard_ent
 --
 
 CREATE TABLE public.levels (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     description text,
     number integer,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     unlock_on date,
-    course_id bigint
+    course_id uuid
 );
 
 
@@ -1230,10 +1230,10 @@ ALTER SEQUENCE public.levels_id_seq OWNED BY public.levels.id;
 --
 
 CREATE TABLE public.markdown_attachments (
-    id bigint NOT NULL,
+    id uuid NOT NULL,
     token character varying,
     last_accessed_at timestamp without time zone,
-    user_id bigint,
+    user_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -1267,7 +1267,7 @@ ALTER SEQUENCE public.markdown_attachments_id_seq OWNED BY public.markdown_attac
 --
 
 CREATE TABLE public.platform_feedback (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     feedback_type character varying,
     description text,
     promoter_score integer,
@@ -1307,9 +1307,9 @@ ALTER SEQUENCE public.platform_feedback_id_seq OWNED BY public.platform_feedback
 --
 
 CREATE TABLE public.post_likes (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     post_id bigint,
-    user_id bigint,
+    user_id uuid,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
@@ -1343,13 +1343,13 @@ ALTER SEQUENCE public.post_likes_id_seq OWNED BY public.post_likes.id;
 --
 
 CREATE TABLE public.posts (
-    id bigint NOT NULL,
-    topic_id bigint,
-    creator_id bigint,
-    editor_id bigint,
-    archiver_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    topic_id uuid,
+    creator_id uuid,
+    editor_id uuid,
+    archiver_id uuid,
     archived_at timestamp without time zone,
-    reply_to_post_id bigint,
+    reply_to_post_id uuid,
     post_number integer NOT NULL,
     body text,
     solution boolean DEFAULT false,
@@ -1386,11 +1386,11 @@ ALTER SEQUENCE public.posts_id_seq OWNED BY public.posts.id;
 --
 
 CREATE TABLE public.prospective_applicants (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     email character varying,
     phone character varying,
-    college_id integer,
+    college_id uuid,
     college_text character varying,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
@@ -1426,7 +1426,7 @@ ALTER SEQUENCE public.prospective_applicants_id_seq OWNED BY public.prospective_
 --
 
 CREATE TABLE public.public_slack_messages (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     body text,
     slack_username character varying,
     founder_id integer,
@@ -1467,13 +1467,13 @@ ALTER SEQUENCE public.public_slack_messages_id_seq OWNED BY public.public_slack_
 --
 
 CREATE TABLE public.quiz_questions (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     question text,
     description text,
-    quiz_id bigint,
+    quiz_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
-    correct_answer_id bigint
+    correct_answer_id uuid
 );
 
 
@@ -1505,9 +1505,9 @@ ALTER SEQUENCE public.quiz_questions_id_seq OWNED BY public.quiz_questions.id;
 --
 
 CREATE TABLE public.quizzes (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     title character varying,
-    target_id bigint,
+    target_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -1541,7 +1541,7 @@ ALTER SEQUENCE public.quizzes_id_seq OWNED BY public.quizzes.id;
 --
 
 CREATE TABLE public.resource_versions (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     value jsonb,
     versionable_type character varying,
     versionable_id bigint,
@@ -1578,7 +1578,7 @@ ALTER SEQUENCE public.resource_versions_id_seq OWNED BY public.resource_versions
 --
 
 CREATE TABLE public.resources (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     title character varying,
     description text,
     created_at timestamp without time zone NOT NULL,
@@ -1589,7 +1589,7 @@ CREATE TABLE public.resources (
     link character varying,
     archived boolean DEFAULT false,
     public boolean DEFAULT false,
-    school_id bigint
+    school_id uuid
 );
 
 
@@ -1633,9 +1633,9 @@ ALTER TABLE public.schema_migrations OWNER TO postgres;
 --
 
 CREATE TABLE public.school_admins (
-    id bigint NOT NULL,
-    user_id bigint,
-    school_id bigint,
+    id uuid NOT NULL,
+    user_id uuid,
+    school_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -1669,8 +1669,8 @@ ALTER SEQUENCE public.school_admins_id_seq OWNED BY public.school_admins.id;
 --
 
 CREATE TABLE public.school_links (
-    id bigint NOT NULL,
-    school_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    school_id uuid,
     title character varying,
     url character varying,
     kind character varying,
@@ -1707,8 +1707,8 @@ ALTER SEQUENCE public.school_links_id_seq OWNED BY public.school_links.id;
 --
 
 CREATE TABLE public.school_strings (
-    id bigint NOT NULL,
-    school_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    school_id uuid,
     key character varying,
     value text,
     created_at timestamp without time zone NOT NULL,
@@ -1744,7 +1744,7 @@ ALTER SEQUENCE public.school_strings_id_seq OWNED BY public.school_strings.id;
 --
 
 CREATE TABLE public.schools (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
@@ -1780,7 +1780,7 @@ ALTER SEQUENCE public.schools_id_seq OWNED BY public.schools.id;
 --
 
 CREATE TABLE public.shortened_urls (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     owner_id integer,
     owner_type character varying(20),
     url text NOT NULL,
@@ -1821,17 +1821,17 @@ ALTER SEQUENCE public.shortened_urls_id_seq OWNED BY public.shortened_urls.id;
 --
 
 CREATE TABLE public.startup_feedback (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     feedback text,
     reference_url character varying,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     startup_id integer,
     sent_at timestamp without time zone,
-    faculty_id integer,
+    faculty_id uuid,
     activity_type character varying,
     attachment character varying,
-    timeline_event_id integer
+    timeline_event_id uuid
 );
 
 
@@ -1864,12 +1864,12 @@ ALTER SEQUENCE public.startup_feedback_id_seq OWNED BY public.startup_feedback.i
 --
 
 CREATE TABLE public.startups (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     created_at timestamp without time zone,
     updated_at timestamp without time zone,
     name character varying,
     slug character varying,
-    level_id integer,
+    level_id uuid,
     access_ends_at timestamp without time zone,
     dropped_out_at timestamp without time zone
 );
@@ -1904,7 +1904,7 @@ ALTER SEQUENCE public.startups_id_seq OWNED BY public.startups.id;
 --
 
 CREATE TABLE public.states (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
@@ -1940,7 +1940,7 @@ ALTER SEQUENCE public.states_id_seq OWNED BY public.states.id;
 --
 
 CREATE TABLE public.taggings (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     tag_id integer,
     taggable_id integer,
     taggable_type character varying,
@@ -1980,7 +1980,7 @@ ALTER SEQUENCE public.taggings_id_seq OWNED BY public.taggings.id;
 --
 
 CREATE TABLE public.tags (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     taggings_count integer DEFAULT 0
 );
@@ -2015,9 +2015,9 @@ ALTER SEQUENCE public.tags_id_seq OWNED BY public.tags.id;
 --
 
 CREATE TABLE public.target_evaluation_criteria (
-    id bigint NOT NULL,
-    target_id bigint,
-    evaluation_criterion_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    target_id uuid,
+    evaluation_criterion_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -2051,14 +2051,14 @@ ALTER SEQUENCE public.target_evaluation_criteria_id_seq OWNED BY public.target_e
 --
 
 CREATE TABLE public.target_groups (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     description text,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     sort_index integer,
     milestone boolean,
-    level_id integer,
+    level_id uuid,
     archived boolean DEFAULT false
 );
 
@@ -2092,7 +2092,7 @@ ALTER SEQUENCE public.target_groups_id_seq OWNED BY public.target_groups.id;
 --
 
 CREATE TABLE public.target_prerequisites (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     target_id integer,
     prerequisite_target_id integer
 );
@@ -2127,9 +2127,9 @@ ALTER SEQUENCE public.target_prerequisites_id_seq OWNED BY public.target_prerequ
 --
 
 CREATE TABLE public.target_resources (
-    id bigint NOT NULL,
-    target_id bigint NOT NULL,
-    resource_id bigint NOT NULL
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    target_id uuid NOT NULL,
+    resource_id uuid NOT NULL
 );
 
 
@@ -2161,8 +2161,8 @@ ALTER SEQUENCE public.target_resources_id_seq OWNED BY public.target_resources.i
 --
 
 CREATE TABLE public.target_versions (
-    id bigint NOT NULL,
-    target_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    target_id uuid,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
@@ -2196,7 +2196,7 @@ ALTER SEQUENCE public.target_versions_id_seq OWNED BY public.target_versions.id;
 --
 
 CREATE TABLE public.targets (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     role character varying,
     title character varying,
     description text,
@@ -2205,7 +2205,7 @@ CREATE TABLE public.targets (
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     slideshow_embed text,
-    faculty_id integer,
+    faculty_id uuid,
     days_to_complete integer,
     target_action_type character varying,
     target_group_id integer,
@@ -2257,11 +2257,11 @@ ALTER SEQUENCE public.targets_id_seq OWNED BY public.targets.id;
 --
 
 CREATE TABLE public.text_versions (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     value text,
     versionable_type character varying,
     versionable_id bigint,
-    user_id bigint,
+    user_id uuid,
     edited_at timestamp without time zone,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
@@ -2296,8 +2296,8 @@ ALTER SEQUENCE public.text_versions_id_seq OWNED BY public.text_versions.id;
 --
 
 CREATE TABLE public.timeline_event_files (
-    id integer NOT NULL,
-    timeline_event_id integer,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    timeline_event_id uuid,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     title character varying
@@ -2333,9 +2333,9 @@ ALTER SEQUENCE public.timeline_event_files_id_seq OWNED BY public.timeline_event
 --
 
 CREATE TABLE public.timeline_event_grades (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     timeline_event_id bigint,
-    evaluation_criterion_id bigint,
+    evaluation_criterion_id uuid,
     grade integer
 );
 
@@ -2368,7 +2368,7 @@ ALTER SEQUENCE public.timeline_event_grades_id_seq OWNED BY public.timeline_even
 --
 
 CREATE TABLE public.timeline_event_owners (
-    id bigint NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     timeline_event_id bigint,
     founder_id bigint,
     created_at timestamp without time zone NOT NULL,
@@ -2404,14 +2404,14 @@ ALTER SEQUENCE public.timeline_event_owners_id_seq OWNED BY public.timeline_even
 --
 
 CREATE TABLE public.timeline_events (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     image character varying,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
     improved_timeline_event_id integer,
     target_id integer,
     score numeric(2,1),
-    evaluator_id integer,
+    evaluator_id uuid,
     passed_at timestamp without time zone,
     latest boolean,
     quiz_score character varying,
@@ -2449,9 +2449,9 @@ ALTER SEQUENCE public.timeline_events_id_seq OWNED BY public.timeline_events.id;
 --
 
 CREATE TABLE public.topics (
-    id bigint NOT NULL,
-    community_id bigint,
-    target_id bigint,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
+    community_id uuid,
+    target_id uuid,
     last_activity_at timestamp without time zone,
     archived boolean DEFAULT false NOT NULL,
     title character varying,
@@ -2488,7 +2488,7 @@ ALTER SEQUENCE public.topics_id_seq OWNED BY public.topics.id;
 --
 
 CREATE TABLE public.universities (
-    id integer NOT NULL,
+    id uuid DEFAULT uuid_generate_v4() NOT NULL,
     name character varying,
     state_id integer,
     created_at timestamp without time zone NOT NULL,
@@ -2525,8 +2525,8 @@ ALTER SEQUENCE public.universities_id_seq OWNED BY public.universities.id;
 --
 
 CREATE TABLE public.user_activities (
-    id integer NOT NULL,
-    user_id integer,
+    id uuid NOT NULL,
+    user_id uuid,
     activity_type character varying,
     metadata json,
     created_at timestamp without time zone NOT NULL,
@@ -2563,7 +2563,7 @@ ALTER SEQUENCE public.user_activities_id_seq OWNED BY public.user_activities.id;
 --
 
 CREATE TABLE public.users (
-    id integer NOT NULL,
+    id uuid NOT NULL,
     email character varying,
     login_token character varying,
     remember_created_at timestamp without time zone,
@@ -2593,7 +2593,7 @@ CREATE TABLE public.users (
     github_url character varying,
     behance_url character varying,
     skype_id character varying,
-    school_id bigint,
+    school_id uuid,
     preferences jsonb DEFAULT '{"daily_digest": true}'::jsonb NOT NULL,
     reset_password_token character varying,
     reset_password_sent_at timestamp without time zone,
@@ -2639,7 +2639,7 @@ CREATE TABLE public.visits (
     user_agent text,
     referrer text,
     landing_page text,
-    user_id integer,
+    user_id uuid,
     user_type character varying,
     referring_domain character varying,
     search_keyword character varying,
@@ -2664,454 +2664,6 @@ CREATE TABLE public.visits (
 
 
 ALTER TABLE public.visits OWNER TO postgres;
-
---
--- Name: active_admin_comments id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN id SET DEFAULT nextval('public.active_admin_comments_id_seq'::regclass);
-
-
---
--- Name: active_storage_attachments id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN id SET DEFAULT nextval('public.active_storage_attachments_id_seq'::regclass);
-
-
---
--- Name: active_storage_blobs id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN id SET DEFAULT nextval('public.active_storage_blobs_id_seq'::regclass);
-
-
---
--- Name: admin_users id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.admin_users ALTER COLUMN id SET DEFAULT nextval('public.admin_users_id_seq'::regclass);
-
-
---
--- Name: answer_options id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.answer_options ALTER COLUMN id SET DEFAULT nextval('public.answer_options_id_seq'::regclass);
-
-
---
--- Name: applicants id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.applicants ALTER COLUMN id SET DEFAULT nextval('public.applicants_id_seq'::regclass);
-
-
---
--- Name: bounce_reports id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.bounce_reports ALTER COLUMN id SET DEFAULT nextval('public.bounce_reports_id_seq'::regclass);
-
-
---
--- Name: certificates id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.certificates ALTER COLUMN id SET DEFAULT nextval('public.certificates_id_seq'::regclass);
-
-
---
--- Name: coach_notes id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.coach_notes ALTER COLUMN id SET DEFAULT nextval('public.coach_notes_id_seq'::regclass);
-
-
---
--- Name: colleges id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.colleges ALTER COLUMN id SET DEFAULT nextval('public.colleges_id_seq'::regclass);
-
-
---
--- Name: communities id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.communities ALTER COLUMN id SET DEFAULT nextval('public.communities_id_seq'::regclass);
-
-
---
--- Name: community_course_connections id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.community_course_connections ALTER COLUMN id SET DEFAULT nextval('public.community_course_connections_id_seq'::regclass);
-
-
---
--- Name: connect_requests id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.connect_requests ALTER COLUMN id SET DEFAULT nextval('public.connect_requests_id_seq'::regclass);
-
-
---
--- Name: connect_slots id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.connect_slots ALTER COLUMN id SET DEFAULT nextval('public.connect_slots_id_seq'::regclass);
-
-
---
--- Name: content_blocks id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.content_blocks ALTER COLUMN id SET DEFAULT nextval('public.content_blocks_id_seq'::regclass);
-
-
---
--- Name: course_authors id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.course_authors ALTER COLUMN id SET DEFAULT nextval('public.course_authors_id_seq'::regclass);
-
-
---
--- Name: course_exports id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.course_exports ALTER COLUMN id SET DEFAULT nextval('public.course_exports_id_seq'::regclass);
-
-
---
--- Name: courses id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.courses ALTER COLUMN id SET DEFAULT nextval('public.courses_id_seq'::regclass);
-
-
---
--- Name: delayed_jobs id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.delayed_jobs ALTER COLUMN id SET DEFAULT nextval('public.delayed_jobs_id_seq'::regclass);
-
-
---
--- Name: domains id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.domains ALTER COLUMN id SET DEFAULT nextval('public.domains_id_seq'::regclass);
-
-
---
--- Name: evaluation_criteria id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.evaluation_criteria ALTER COLUMN id SET DEFAULT nextval('public.evaluation_criteria_id_seq'::regclass);
-
-
---
--- Name: faculty id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.faculty ALTER COLUMN id SET DEFAULT nextval('public.faculty_id_seq'::regclass);
-
-
---
--- Name: faculty_course_enrollments id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.faculty_course_enrollments ALTER COLUMN id SET DEFAULT nextval('public.faculty_course_enrollments_id_seq'::regclass);
-
-
---
--- Name: faculty_startup_enrollments id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.faculty_startup_enrollments ALTER COLUMN id SET DEFAULT nextval('public.faculty_startup_enrollments_id_seq'::regclass);
-
-
---
--- Name: features id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.features ALTER COLUMN id SET DEFAULT nextval('public.features_id_seq'::regclass);
-
-
---
--- Name: founders id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.founders ALTER COLUMN id SET DEFAULT nextval('public.founders_id_seq'::regclass);
-
-
---
--- Name: issued_certificates id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.issued_certificates ALTER COLUMN id SET DEFAULT nextval('public.issued_certificates_id_seq'::regclass);
-
-
---
--- Name: leaderboard_entries id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.leaderboard_entries ALTER COLUMN id SET DEFAULT nextval('public.leaderboard_entries_id_seq'::regclass);
-
-
---
--- Name: levels id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.levels ALTER COLUMN id SET DEFAULT nextval('public.levels_id_seq'::regclass);
-
-
---
--- Name: markdown_attachments id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.markdown_attachments ALTER COLUMN id SET DEFAULT nextval('public.markdown_attachments_id_seq'::regclass);
-
-
---
--- Name: platform_feedback id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.platform_feedback ALTER COLUMN id SET DEFAULT nextval('public.platform_feedback_id_seq'::regclass);
-
-
---
--- Name: post_likes id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.post_likes ALTER COLUMN id SET DEFAULT nextval('public.post_likes_id_seq'::regclass);
-
-
---
--- Name: posts id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.posts ALTER COLUMN id SET DEFAULT nextval('public.posts_id_seq'::regclass);
-
-
---
--- Name: prospective_applicants id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.prospective_applicants ALTER COLUMN id SET DEFAULT nextval('public.prospective_applicants_id_seq'::regclass);
-
-
---
--- Name: public_slack_messages id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.public_slack_messages ALTER COLUMN id SET DEFAULT nextval('public.public_slack_messages_id_seq'::regclass);
-
-
---
--- Name: quiz_questions id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.quiz_questions ALTER COLUMN id SET DEFAULT nextval('public.quiz_questions_id_seq'::regclass);
-
-
---
--- Name: quizzes id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.quizzes ALTER COLUMN id SET DEFAULT nextval('public.quizzes_id_seq'::regclass);
-
-
---
--- Name: resource_versions id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.resource_versions ALTER COLUMN id SET DEFAULT nextval('public.resource_versions_id_seq'::regclass);
-
-
---
--- Name: resources id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.resources ALTER COLUMN id SET DEFAULT nextval('public.resources_id_seq'::regclass);
-
-
---
--- Name: school_admins id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.school_admins ALTER COLUMN id SET DEFAULT nextval('public.school_admins_id_seq'::regclass);
-
-
---
--- Name: school_links id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.school_links ALTER COLUMN id SET DEFAULT nextval('public.school_links_id_seq'::regclass);
-
-
---
--- Name: school_strings id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.school_strings ALTER COLUMN id SET DEFAULT nextval('public.school_strings_id_seq'::regclass);
-
-
---
--- Name: schools id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.schools ALTER COLUMN id SET DEFAULT nextval('public.schools_id_seq'::regclass);
-
-
---
--- Name: shortened_urls id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.shortened_urls ALTER COLUMN id SET DEFAULT nextval('public.shortened_urls_id_seq'::regclass);
-
-
---
--- Name: startup_feedback id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.startup_feedback ALTER COLUMN id SET DEFAULT nextval('public.startup_feedback_id_seq'::regclass);
-
-
---
--- Name: startups id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.startups ALTER COLUMN id SET DEFAULT nextval('public.startups_id_seq'::regclass);
-
-
---
--- Name: states id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.states ALTER COLUMN id SET DEFAULT nextval('public.states_id_seq'::regclass);
-
-
---
--- Name: taggings id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.taggings ALTER COLUMN id SET DEFAULT nextval('public.taggings_id_seq'::regclass);
-
-
---
--- Name: tags id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.tags ALTER COLUMN id SET DEFAULT nextval('public.tags_id_seq'::regclass);
-
-
---
--- Name: target_evaluation_criteria id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.target_evaluation_criteria ALTER COLUMN id SET DEFAULT nextval('public.target_evaluation_criteria_id_seq'::regclass);
-
-
---
--- Name: target_groups id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.target_groups ALTER COLUMN id SET DEFAULT nextval('public.target_groups_id_seq'::regclass);
-
-
---
--- Name: target_prerequisites id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.target_prerequisites ALTER COLUMN id SET DEFAULT nextval('public.target_prerequisites_id_seq'::regclass);
-
-
---
--- Name: target_resources id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.target_resources ALTER COLUMN id SET DEFAULT nextval('public.target_resources_id_seq'::regclass);
-
-
---
--- Name: target_versions id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.target_versions ALTER COLUMN id SET DEFAULT nextval('public.target_versions_id_seq'::regclass);
-
-
---
--- Name: targets id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.targets ALTER COLUMN id SET DEFAULT nextval('public.targets_id_seq'::regclass);
-
-
---
--- Name: text_versions id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.text_versions ALTER COLUMN id SET DEFAULT nextval('public.text_versions_id_seq'::regclass);
-
-
---
--- Name: timeline_event_files id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.timeline_event_files ALTER COLUMN id SET DEFAULT nextval('public.timeline_event_files_id_seq'::regclass);
-
-
---
--- Name: timeline_event_grades id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.timeline_event_grades ALTER COLUMN id SET DEFAULT nextval('public.timeline_event_grades_id_seq'::regclass);
-
-
---
--- Name: timeline_event_owners id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.timeline_event_owners ALTER COLUMN id SET DEFAULT nextval('public.timeline_event_owners_id_seq'::regclass);
-
-
---
--- Name: timeline_events id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.timeline_events ALTER COLUMN id SET DEFAULT nextval('public.timeline_events_id_seq'::regclass);
-
-
---
--- Name: topics id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.topics ALTER COLUMN id SET DEFAULT nextval('public.topics_id_seq'::regclass);
-
-
---
--- Name: universities id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.universities ALTER COLUMN id SET DEFAULT nextval('public.universities_id_seq'::regclass);
-
-
---
--- Name: user_activities id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.user_activities ALTER COLUMN id SET DEFAULT nextval('public.user_activities_id_seq'::regclass);
-
-
---
--- Name: users id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
-
 
 --
 -- Name: active_admin_comments active_admin_comments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
