@@ -5,6 +5,7 @@ import (
 	"go-lms-of-pupilfirst/cmd/models"
 	"go-lms-of-pupilfirst/configs"
 	"go-lms-of-pupilfirst/pkg/database"
+	"time"
 
 	"github.com/jinzhu/gorm"
 	"github.com/jinzhu/gorm/dialects/postgres"
@@ -59,7 +60,7 @@ func CreateUser() models.User {
 	passwordSalt := uuid.NewRandom().String()
 	saltedPassword := password + passwordSalt
 	passwordHash, _ := bcrypt.GenerateFromPassword([]byte(saltedPassword), bcrypt.DefaultCost)
-
+	zone:=
 	user := models.User{
 		Email:        "test1@gmail.com",
 		Role:         2,
@@ -67,6 +68,7 @@ func CreateUser() models.User {
 		PasswordHash: passwordHash,
 		Name:         "Test Name",
 		About:        "About User",
+		TimeZone: time.LoadLocation("UTC"),
 	}
 	if err := user.Create(); err != nil {
 		errWrapped := errors.Wrapf(err, "Creating user")
