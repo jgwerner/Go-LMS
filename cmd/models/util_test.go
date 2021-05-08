@@ -37,6 +37,16 @@ var _ = Describe("Utils testing", func() {
 			})
 		})
 	})
+
+	Describe("Course model", func() {
+		Context("Creating model", func() {
+			It("Should return course model", func() {
+				var c models.Course = CreateCourse()
+				Expect(c.Name).To(Equal("Test Course"))
+			})
+		})
+
+	})
 })
 
 // ConnectToTestDatabase connects to a test db (defined in .env)
@@ -56,11 +66,11 @@ func ConnectToTestDatabase() (*gorm.DB, error) {
 
 // CreateUser creates a user mock for testing
 func CreateUser() models.User {
+	var t time.Time = time.Now()
 	password := "password"
 	passwordSalt := uuid.NewRandom().String()
 	saltedPassword := password + passwordSalt
 	passwordHash, _ := bcrypt.GenerateFromPassword([]byte(saltedPassword), bcrypt.DefaultCost)
-	zone:=
 	user := models.User{
 		Email:        "test1@gmail.com",
 		Role:         2,
@@ -68,7 +78,7 @@ func CreateUser() models.User {
 		PasswordHash: passwordHash,
 		Name:         "Test Name",
 		About:        "About User",
-		TimeZone: time.LoadLocation("UTC"),
+		TimeZone:     &t,
 	}
 	if err := user.Create(); err != nil {
 		errWrapped := errors.Wrapf(err, "Creating user")
