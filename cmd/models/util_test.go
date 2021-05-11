@@ -18,30 +18,39 @@ import (
 
 var _ = Describe("Utils testing", func() {
 	Describe("Connecting into db", func() {
-		Context("All prepared", func() {
-			It("Should have pointer instance", func() {
-				_, err := ConnectToTestDatabase()
-				if err != nil {
-					e := errors.Wrapf(err, "Connecting to the test database")
-					Fail(e.Error())
-				}
-			})
+		db, err := ConnectToTestDatabase()
+		AfterEach(func() {
+			db.Close()
 		})
+		It("Should have pointer instance", func() {
+			if err != nil {
+				e := errors.Wrapf(err, "Connecting to the test database")
+				Fail(e.Error())
+			}
+		})
+
 	})
 
-	Describe("User model", func() {
-		Context("User fully defined", func() {
+	Describe("Create user model", func() {
+		Context("User defined without id", func() {
+			var user models.User = CreateUser()
+			AfterEach(func() {
+				user.Delete()
+			})
 			It("Should return model", func() {
-				var user models.User = CreateUser()
 				Expect(user.Email).To(Equal("test1@gmail.com"))
 			})
 		})
 	})
 
 	Describe("Course model", func() {
-		Context("Model fully defined", func() {
+		Context("Model defined without id ", func() {
+			var c models.Course = CreateCourse()
+			AfterEach(func() {
+				c.Delete()
+			})
 			It("Should return course model", func() {
-				var c models.Course = CreateCourse()
+
 				Expect(c.Name).To(Equal("Test Course"))
 			})
 		})
