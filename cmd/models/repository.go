@@ -16,6 +16,10 @@ func SetRepoDB(db *gorm.DB) {
 	handler = db
 }
 
+func GetHandler() *gorm.DB {
+	return handler
+}
+
 // CloseDB closes handler db
 func CloseDB() {
 	if handler != nil {
