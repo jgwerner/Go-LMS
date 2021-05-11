@@ -18,7 +18,7 @@ import (
 
 var _ = Describe("Utils testing", func() {
 	Describe("Connecting into db", func() {
-		Context("Connecting into db", func() {
+		Context("All prepared", func() {
 			It("Should have pointer instance", func() {
 				_, err := ConnectToTestDatabase()
 				if err != nil {
@@ -30,7 +30,7 @@ var _ = Describe("Utils testing", func() {
 	})
 
 	Describe("User model", func() {
-		Context("Creating user", func() {
+		Context("User fully defined", func() {
 			It("Should return model", func() {
 				var user models.User = CreateUser()
 				Expect(user.Email).To(Equal("test1@gmail.com"))
@@ -39,7 +39,7 @@ var _ = Describe("Utils testing", func() {
 	})
 
 	Describe("Course model", func() {
-		Context("Creating model", func() {
+		Context("Model fully defined", func() {
 			It("Should return course model", func() {
 				var c models.Course = CreateCourse()
 				Expect(c.Name).To(Equal("Test Course"))
@@ -47,6 +47,7 @@ var _ = Describe("Utils testing", func() {
 		})
 
 	})
+
 })
 
 // ConnectToTestDatabase connects to a test db (defined in .env)
