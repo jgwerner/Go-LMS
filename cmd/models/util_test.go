@@ -5,58 +5,76 @@ import (
 	"go-lms-of-pupilfirst/cmd/models"
 	"go-lms-of-pupilfirst/configs"
 	"go-lms-of-pupilfirst/pkg/database"
-	"time"
 
 	"github.com/jinzhu/gorm"
 	"github.com/jinzhu/gorm/dialects/postgres"
 	. "github.com/onsi/ginkgo"
-	. "github.com/onsi/gomega"
+
+	//. "github.com/onsi/gomega"
 	"github.com/pborman/uuid"
 	"github.com/pkg/errors"
 	"golang.org/x/crypto/bcrypt"
 )
 
 var _ = Describe("Utils testing", func() {
-	Describe("Connecting into db", func() {
-		db, err := ConnectToTestDatabase()
-		AfterEach(func() {
-			db.Close()
-		})
-		It("Should have pointer instance", func() {
-			if err != nil {
-				e := errors.Wrapf(err, "Connecting to the test database")
-				Fail(e.Error())
-			}
-		})
+	// Describe("Connecting into db", func() {
+	// 	db, err := ConnectToTestDatabase()
+	// 	AfterEach(func() {
+	// 		db.Close()
+	// 	})
+	// 	It("Should have pointer instance", func() {
+	// 		if err != nil {
+	// 			e := errors.Wrapf(err, "Connecting to the test database")
+	// 			Fail(e.Error())
+	// 		}
+	// 	})
 
-	})
+	// })
 
-	Describe("Create user model", func() {
-		Context("User defined without id", func() {
-			var user models.User = CreateUser()
-			AfterEach(func() {
-				user.Delete()
-			})
-			It("Should return model", func() {
-				Expect(user.Email).To(Equal("test1@gmail.com"))
-			})
-		})
-	})
+	// Describe("Create user model", func() {
+	// 	Context("User model defined without id", func() {
+	// 		var user models.User = CreateUser()
+	// 		AfterEach(func() {
+	// 			user.Delete()
+	// 		})
+	// 		It("Should return model", func() {
+	// 			Expect(user.Email).To(Equal("test1@gmail.com"))
+	// 		})
+	// 	})
+	// })
 
-	Describe("Course model", func() {
-		Context("Model defined without id ", func() {
-			var c models.Course = CreateCourse()
-			AfterEach(func() {
-				c.Delete()
-			})
-			It("Should return course model", func() {
+	// Describe("Course model", func() {
+	// 	Context("Course model defined without id ", func() {
+	// 		var c models.Course = CreateCourse()
+	// 		JustAfterEach(func() {
+	// 			c.Delete()
+	// 			//BUG: Need to truncate user table before start test again.
+	// 		})
+	// 		It("Should return course model", func() {
+	// 			Expect(c.Name).To(Equal("Test Course"))
+	// 		})
+	// 	})
 
-				Expect(c.Name).To(Equal("Test Course"))
-			})
-		})
+	// })
 
-	})
+	// Describe("Level model", func() {
+	// 	sampleCourse := CreateCourse()
+	// 	levelModel := CreateLevel(sampleCourse)
+	// 	AfterEach(func() {
+	// 		if err := levelModel.Delete(); err != nil {
+	// 			Fail(err.Error())
+	// 		}
 
+	// 		if err := sampleCourse.Delete(); err != nil {
+	// 			Fail(err.Error())
+	// 		}
+
+	// 	})
+	// 	It("Should return created user model", func() {
+	// 		Expect(levelModel.Name).To(Equal("Test Level"))
+	// 		Expect(levelModel.CourseID).NotTo(BeNil())
+	// 	})
+	// })
 })
 
 // ConnectToTestDatabase connects to a test db (defined in .env)
@@ -76,7 +94,6 @@ func ConnectToTestDatabase() (*gorm.DB, error) {
 
 // CreateUser creates a user mock for testing
 func CreateUser() models.User {
-	var t time.Time = time.Now()
 	password := "password"
 	passwordSalt := uuid.NewRandom().String()
 	saltedPassword := password + passwordSalt
@@ -88,12 +105,14 @@ func CreateUser() models.User {
 		PasswordHash: passwordHash,
 		Name:         "Test Name",
 		About:        "About User",
-		TimeZone:     &t,
+		TimeZone:     "Europe",
 	}
+
 	if err := user.Create(); err != nil {
 		errWrapped := errors.Wrapf(err, "Creating user")
 		Fail(errWrapped.Error())
 	}
+
 	return user
 }
 
