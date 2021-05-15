@@ -27,20 +27,21 @@ var _ = Describe("Quiz.Model", func() {
 	})
 
 	AfterEach(func() {
-		c := models.Course{}
-		c.Delete()
-
-		l := models.Level{}
-		l.Delete()
-
 		tg := models.TargetGroup{}
 		tg.Delete()
+
+		q := models.Quiz{}
+		q.Delete()
 
 		t := models.Target{}
 		t.Delete()
 
-		q := models.Quiz{}
-		q.Delete()
+		l := models.Level{}
+		l.Delete()
+
+		c := models.Course{}
+		c.Delete()
+
 	})
 
 	Describe("Basic CRUD tests", func() {
