@@ -28,7 +28,9 @@ var _ = Describe("Migration", func() {
 			Fail(errWrapped)
 		}
 	})
-
+	AfterEach(func() {
+		dbLms.Close()
+	})
 	It("Should migrate into db", func() {
 		migrations.Migrate(dbLms)
 	})
