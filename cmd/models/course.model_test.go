@@ -22,11 +22,11 @@ var _ = Describe("Course", func() {
 
 	AfterEach(func() {
 		// drop datas
-		u := models.User{}
-		u.Delete()
-
 		c := models.Course{}
 		c.Delete()
+
+		u := models.User{}
+		u.Delete()
 	})
 
 	Describe("Basic Crud Tests", func() {
@@ -84,6 +84,9 @@ var _ = Describe("Course", func() {
 		})
 
 		AfterEach(func() {
+			cert := models.Certificate{}
+			cert.Delete()
+
 			l := models.Level{}
 			l.Delete()
 
@@ -95,6 +98,7 @@ var _ = Describe("Course", func() {
 
 			ec := models.EvaluationCriteria{}
 			ec.Delete()
+
 		})
 
 		Context("Level Based", func() {

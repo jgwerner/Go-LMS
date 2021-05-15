@@ -25,14 +25,14 @@ var _ = Describe("Target.Model", func() {
 	})
 
 	AfterEach(func() {
-		c := models.Course{}
-		c.Delete()
+		tg := models.TargetGroup{}
+		tg.Delete()
 
 		l := models.Level{}
 		l.Delete()
 
-		tg := models.TargetGroup{}
-		tg.Delete()
+		c := models.Course{}
+		c.Delete()
 
 		t := models.Target{}
 		t.Delete()

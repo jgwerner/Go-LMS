@@ -5,48 +5,18 @@ import (
 	"go-lms-of-pupilfirst/cmd/models"
 	"go-lms-of-pupilfirst/configs"
 	"go-lms-of-pupilfirst/pkg/database"
-	"time"
 
 	"github.com/jinzhu/gorm"
 	"github.com/jinzhu/gorm/dialects/postgres"
 	. "github.com/onsi/ginkgo"
-	. "github.com/onsi/gomega"
+
+	//. "github.com/onsi/gomega"
 	"github.com/pborman/uuid"
 	"github.com/pkg/errors"
 	"golang.org/x/crypto/bcrypt"
 )
 
 var _ = Describe("Utils testing", func() {
-	Describe("Connecting into db", func() {
-		Context("Connecting into db", func() {
-			It("Should have pointer instance", func() {
-				_, err := ConnectToTestDatabase()
-				if err != nil {
-					e := errors.Wrapf(err, "Connecting to the test database")
-					Fail(e.Error())
-				}
-			})
-		})
-	})
-
-	Describe("User model", func() {
-		Context("Creating user", func() {
-			It("Should return model", func() {
-				var user models.User = CreateUser()
-				Expect(user.Email).To(Equal("test1@gmail.com"))
-			})
-		})
-	})
-
-	Describe("Course model", func() {
-		Context("Creating model", func() {
-			It("Should return course model", func() {
-				var c models.Course = CreateCourse()
-				Expect(c.Name).To(Equal("Test Course"))
-			})
-		})
-
-	})
 })
 
 // ConnectToTestDatabase connects to a test db (defined in .env)
@@ -66,7 +36,6 @@ func ConnectToTestDatabase() (*gorm.DB, error) {
 
 // CreateUser creates a user mock for testing
 func CreateUser() models.User {
-	var t time.Time = time.Now()
 	password := "password"
 	passwordSalt := uuid.NewRandom().String()
 	saltedPassword := password + passwordSalt
@@ -78,16 +47,43 @@ func CreateUser() models.User {
 		PasswordHash: passwordHash,
 		Name:         "Test Name",
 		About:        "About User",
-		TimeZone:     &t,
+		TimeZone:     "Europe/Warsaw",
 	}
+
 	if err := user.Create(); err != nil {
 		errWrapped := errors.Wrapf(err, "Creating user")
+		Fail(errWrapped.Error())
+	}
+
+	return user
+}
+
+// CreateCustomUser creates a user with customized data, required data is expected to be filled, otherwise will be filled with default values.
+func CreateCustomUser(user models.User) models.User {
+	if len(user.Email) == 0 {
+		user.Email = "test2@gmail.com"
+	}
+	if len(user.PasswordHash) == 0 {
+		password := "password"
+		passwordSalt := uuid.NewRandom().String()
+		saltedPassword := password + passwordSalt
+		passwordHash, _ := bcrypt.GenerateFromPassword([]byte(saltedPassword), bcrypt.DefaultCost)
+
+		user.PasswordSalt = passwordSalt
+		user.PasswordHash = passwordHash
+	}
+	if len(user.TimeZone) == 0 {
+		user.TimeZone = "Europe/Warsaw"
+	}
+
+	if err := user.Create(); err != nil {
+		errWrapped := errors.Wrapf(err, "Creating custom user")
 		Fail(errWrapped.Error())
 	}
 	return user
 }
 
-// CreateCourse creates a course mock for testing
+// CreateCourse creates a course mock for testing --ok
 func CreateCourse() models.Course {
 	course := models.Course{
 		Name:                "Test Course",
@@ -107,7 +103,7 @@ func CreateCourse() models.Course {
 	return course
 }
 
-// CreateLevel creates a level mock for testing
+// CreateLevel creates a level mock for testing --ok
 func CreateLevel(course models.Course) models.Level {
 	level := models.Level{
 		Name:        "Test Level",
@@ -289,10 +285,12 @@ func CreateQuiz(target models.Target) models.Quiz {
 
 func CreateQuizQuestion(quiz models.Quiz) models.QuizQuestion {
 	quizQuestion := models.QuizQuestion{
-		QuizID:      quiz.GetID(),
-		Question:    "This is a Test question",
-		Description: "this is a question to help students get good at math",
+		QuizID:          quiz.GetID(),
+		Question:        "This is a Test question",
+		Description:     "this is a question to help students get good at math",
+		CorrectAnswerID: uuid.New(),
 	}
+
 	if err := quizQuestion.Create(); err != nil {
 		Fail("Couldn't create quizQuestion")
 	}

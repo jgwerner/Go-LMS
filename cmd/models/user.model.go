@@ -13,25 +13,25 @@ const (
 // User struct for users table
 type User struct {
 	utils.Base
-	Email                  string `gorm:"type:varchar(100);unique_index" `
-	PasswordSalt           string
-	PasswordHash           []byte
-	Role                   int
-	SiginInCount           int
-	CurrentSignInAt        *time.Time
-	LastSignInAt           *time.Time
-	CurrentSignInIP        string
-	LastSignInIP           string
-	RememberToken          string
-	ConfirmedAt            *time.Time
-	ConfirmationMailSentAt *time.Time
-	Name                   string
-	Phone                  string
-	Title                  string
-	KeySkills              string
-	About                  string `gorm:"type:text" json:"about" validate:"omitempty"`
+	Email                  string     `gorm:"type:varchar(100);unique_index" `
+	PasswordSalt           string     `json:"password_salt"`
+	PasswordHash           []byte     `json:"password_hash"`
+	Role                   int        `json:"role"`
+	SiginInCount           int        `json:"sign_in_count"`
+	CurrentSignInAt        *time.Time `json:"current_sign_in_at"`
+	LastSignInAt           *time.Time `json:"last_sign_in_at"`
+	CurrentSignInIP        string     `json:"current_sign_in_ip"`
+	LastSignInIP           string     `json:"last_sign_in_ip"`
+	RememberToken          string     `json:"remember_token"`
+	ConfirmedAt            *time.Time `json:"confirmed_at"`
+	ConfirmationMailSentAt *time.Time `json:"login_mail_sent_at"`
+	Name                   string     `json:"name"`
+	Phone                  string     `json:"phone"`
+	Title                  string     `json:"title"`
+	KeySkills              string     `json:"key_skills"`
+	About                  string     `gorm:"type:text" json:"about" validate:"omitempty"`
 
-	TimeZone *time.Time `json:"timezone" validation:"omitempty"`
+	TimeZone string `json:"timezone" validation:"omitempty"`
 
 	AuthoredCourses CourseAuthorList  `gorm:"foreignkey:UserID"`
 	Courses         StudentCourseList `gorm:"foreignkey:UserID"`
@@ -88,11 +88,10 @@ func (u *User) FetchByID() error {
 	if handler == nil {
 		return errHandlerNotSet
 	}
-	err := handler.First(u).Error
+	err := handler.Find(u).Error
 	if err != nil {
 		return err
 	}
-
 	return nil
 }
 

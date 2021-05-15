@@ -81,6 +81,8 @@ var _ = Describe("User.Model", func() {
 		})
 
 		AfterEach(func() {
+			l := models.Level{}
+			l.Delete()
 			c := models.Course{}
 			c.Delete()
 		})
