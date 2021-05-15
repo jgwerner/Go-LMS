@@ -17,64 +17,6 @@ import (
 )
 
 var _ = Describe("Utils testing", func() {
-	// Describe("Connecting into db", func() {
-	// 	db, err := ConnectToTestDatabase()
-	// 	AfterEach(func() {
-	// 		db.Close()
-	// 	})
-	// 	It("Should have pointer instance", func() {
-	// 		if err != nil {
-	// 			e := errors.Wrapf(err, "Connecting to the test database")
-	// 			Fail(e.Error())
-	// 		}
-	// 	})
-
-	// })
-
-	// Describe("Create user model", func() {
-	// 	Context("User model defined without id", func() {
-	// 		var user models.User = CreateUser()
-	// 		AfterEach(func() {
-	// 			user.Delete()
-	// 		})
-	// 		It("Should return model", func() {
-	// 			Expect(user.Email).To(Equal("test1@gmail.com"))
-	// 		})
-	// 	})
-	// })
-
-	// Describe("Course model", func() {
-	// 	Context("Course model defined without id ", func() {
-	// 		var c models.Course = CreateCourse()
-	// 		JustAfterEach(func() {
-	// 			c.Delete()
-	// 			//BUG: Need to truncate user table before start test again.
-	// 		})
-	// 		It("Should return course model", func() {
-	// 			Expect(c.Name).To(Equal("Test Course"))
-	// 		})
-	// 	})
-
-	// })
-
-	// Describe("Level model", func() {
-	// 	sampleCourse := CreateCourse()
-	// 	levelModel := CreateLevel(sampleCourse)
-	// 	AfterEach(func() {
-	// 		if err := levelModel.Delete(); err != nil {
-	// 			Fail(err.Error())
-	// 		}
-
-	// 		if err := sampleCourse.Delete(); err != nil {
-	// 			Fail(err.Error())
-	// 		}
-
-	// 	})
-	// 	It("Should return created user model", func() {
-	// 		Expect(levelModel.Name).To(Equal("Test Level"))
-	// 		Expect(levelModel.CourseID).NotTo(BeNil())
-	// 	})
-	// })
 })
 
 // ConnectToTestDatabase connects to a test db (defined in .env)
@@ -105,7 +47,7 @@ func CreateUser() models.User {
 		PasswordHash: passwordHash,
 		Name:         "Test Name",
 		About:        "About User",
-		TimeZone:     "Europe",
+		TimeZone:     "Europe/Warsaw",
 	}
 
 	if err := user.Create(); err != nil {
@@ -116,7 +58,32 @@ func CreateUser() models.User {
 	return user
 }
 
-// CreateCourse creates a course mock for testing
+// CreateCustomUser creates a user with customized data, required data is expected to be filled, otherwise will be filled with default values.
+func CreateCustomUser(user models.User) models.User {
+	if len(user.Email) == 0 {
+		user.Email = "test2@gmail.com"
+	}
+	if len(user.PasswordHash) == 0 {
+		password := "password"
+		passwordSalt := uuid.NewRandom().String()
+		saltedPassword := password + passwordSalt
+		passwordHash, _ := bcrypt.GenerateFromPassword([]byte(saltedPassword), bcrypt.DefaultCost)
+
+		user.PasswordSalt = passwordSalt
+		user.PasswordHash = passwordHash
+	}
+	if len(user.TimeZone) == 0 {
+		user.TimeZone = "Europe/Warsaw"
+	}
+
+	if err := user.Create(); err != nil {
+		errWrapped := errors.Wrapf(err, "Creating custom user")
+		Fail(errWrapped.Error())
+	}
+	return user
+}
+
+// CreateCourse creates a course mock for testing --ok
 func CreateCourse() models.Course {
 	course := models.Course{
 		Name:                "Test Course",
@@ -136,7 +103,7 @@ func CreateCourse() models.Course {
 	return course
 }
 
-// CreateLevel creates a level mock for testing
+// CreateLevel creates a level mock for testing --ok
 func CreateLevel(course models.Course) models.Level {
 	level := models.Level{
 		Name:        "Test Level",
@@ -317,11 +284,18 @@ func CreateQuiz(target models.Target) models.Quiz {
 }
 
 func CreateQuizQuestion(quiz models.Quiz) models.QuizQuestion {
+	// quizQuestion := models.QuizQuestion{
+	// 	QuizID:          quiz.GetID(),
+	// 	Question:        "This is a Test question",
+	// 	Description:     "this is a question to help students get good at math",
+	// 	CorrectAnswerID: uuid.New(),
+	// }
 	quizQuestion := models.QuizQuestion{
 		QuizID:      quiz.GetID(),
-		Question:    "This is a Test question",
-		Description: "this is a question to help students get good at math",
+		Question:    "Sample",
+		Description: "Sample description",
 	}
+
 	if err := quizQuestion.Create(); err != nil {
 		Fail("Couldn't create quizQuestion")
 	}
