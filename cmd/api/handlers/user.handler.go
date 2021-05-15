@@ -58,11 +58,11 @@ type UserLoginRequest struct {
 
 // UserCreateRequest spec for signup request
 type UserCreateRequest struct {
-	Name            string     `json:"name" validate:"required" example:"Groot"`
-	Email           string     `json:"email" validate:"required,email,unique" example:"groot@golms.com"`
-	Password        string     `json:"password" validate:"required" example:"GrootSecret"`
-	PasswordConfirm string     `json:"password_confirm" validate:"required,eqfield=password" example:"GrootSecret"`
-	TimeZone        *time.Time `json:"timezone" validate:"required" example:"America/Anchorage"`
+	Name            string `json:"name" validate:"required" example:"Groot"`
+	Email           string `json:"email" validate:"required,email,unique" example:"groot@golms.com"`
+	Password        string `json:"password" validate:"required" example:"GrootSecret"`
+	PasswordConfirm string `json:"password_confirm" validate:"required,eqfield=password" example:"GrootSecret"`
+	TimeZone        string `json:"timezone" validate:"required" example:"America/Anchorage"`
 }
 
 // ToUser converts UserCreateRequest to User object
