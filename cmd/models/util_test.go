@@ -284,16 +284,11 @@ func CreateQuiz(target models.Target) models.Quiz {
 }
 
 func CreateQuizQuestion(quiz models.Quiz) models.QuizQuestion {
-	// quizQuestion := models.QuizQuestion{
-	// 	QuizID:          quiz.GetID(),
-	// 	Question:        "This is a Test question",
-	// 	Description:     "this is a question to help students get good at math",
-	// 	CorrectAnswerID: uuid.New(),
-	// }
 	quizQuestion := models.QuizQuestion{
-		QuizID:      quiz.GetID(),
-		Question:    "Sample",
-		Description: "Sample description",
+		QuizID:          quiz.GetID(),
+		Question:        "This is a Test question",
+		Description:     "this is a question to help students get good at math",
+		CorrectAnswerID: uuid.New(),
 	}
 
 	if err := quizQuestion.Create(); err != nil {

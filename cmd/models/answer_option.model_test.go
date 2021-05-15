@@ -31,26 +31,27 @@ var _ = Describe("AnswerOption.Model", func() {
 	})
 
 	AfterEach(func() {
-		c := models.Course{}
-		c.Delete()
 
-		l := models.Level{}
-		l.Delete()
+		ao := models.AnswerOption{}
+		ao.Delete()
+
+		qq := models.QuizQuestion{}
+		qq.Delete()
+
+		q := models.Quiz{}
+		q.Delete()
 
 		tg := models.TargetGroup{}
 		tg.Delete()
 
 		t := models.Target{}
 		t.Delete()
+		l := models.Level{}
+		l.Delete()
 
-		q := models.Quiz{}
-		q.Delete()
+		c := models.Course{}
+		c.Delete()
 
-		qq := models.QuizQuestion{}
-		qq.Delete()
-
-		ao := models.AnswerOption{}
-		ao.Delete()
 	})
 
 	Describe("Basic CRUD tests", func() {

@@ -24,21 +24,21 @@ var _ = Describe("Certificate.Model", func() {
 	})
 
 	AfterEach(func() {
-		u := models.User{}
-		u.Delete()
-
-		c := models.Course{}
-		c.Delete()
-
 		ca := models.CourseAuthor{}
 		ca.Delete()
 
 		cer := models.Certificate{}
 		cer.Delete()
+
+		c := models.Course{}
+		c.Delete()
+
+		u := models.User{}
+		u.Delete()
 	})
 	Describe("Basic CRUD tests", func() {
 		Context("Crud Basics", func() {
-			It("should fetcha certificate ID", func() {
+			It("should fetch a certificate ID", func() {
 				c := models.Certificate{}
 				c.SetID(certificate.GetID())
 				c.FetchByID()
