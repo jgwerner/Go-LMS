@@ -22,14 +22,15 @@ var _ = Describe("TargetGroup.Model", func() {
 	})
 
 	AfterEach(func() {
-		u := models.User{}
-		u.Delete()
-
 		c := models.Course{}
 		c.Delete()
 
 		l := models.Level{}
 		l.Delete()
+
+		u := models.User{}
+		u.Delete()
+
 	})
 
 	Describe("Basic CRUD tests", func() {
