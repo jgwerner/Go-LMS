@@ -3,7 +3,6 @@ package models_test
 import (
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
-	"github.com/pborman/uuid"
 
 	"go-lms-of-pupilfirst/cmd/models"
 )
@@ -11,6 +10,7 @@ import (
 var _ = Describe("CourseAuthor.Model", func() {
 	var (
 		user         models.User
+		user2        models.User
 		course       models.Course
 		courseAuthor models.CourseAuthor
 	)
@@ -18,23 +18,26 @@ var _ = Describe("CourseAuthor.Model", func() {
 	BeforeEach(func() {
 		// create user
 		user = CreateUser()
+		user2 = CreateCustomUser(models.User{})
 		// create course
 		course = CreateCourse()
-
 		// assign author
 		courseAuthor = AssignAuthor(user, course)
+
 	})
 
 	AfterEach(func() {
 		// drop data
-		u := models.User{}
-		u.Delete()
-
-		c := models.Course{}
-		c.Delete()
 
 		ca := models.CourseAuthor{}
 		ca.Delete()
+		courseAuthor.Delete()
+		c := models.Course{}
+		c.Delete()
+		course.Delete()
+		u := models.User{}
+		u.Delete()
+		user.Delete()
 	})
 
 	Describe("Basic Crud Tests", func() {
@@ -46,7 +49,7 @@ var _ = Describe("CourseAuthor.Model", func() {
 				Expect(createdCA.CourseID).To(Equal(courseAuthor.CourseID))
 			})
 
-			It("should fetcha course author by ID", func() {
+			It("should fetch a course author by ID", func() {
 				ca := models.CourseAuthor{}
 				ca.SetID(courseAuthor.GetID())
 				ca.FetchByID()
@@ -55,13 +58,13 @@ var _ = Describe("CourseAuthor.Model", func() {
 			})
 
 			It("should update an existing course author", func() {
-				newID := uuid.NewRandom().String()
-				courseAuthor.UserID = newID
+				user2Id := user2.GetID()
+				courseAuthor.UserID = user2Id
 				courseAuthor.UpdateOne()
 				ca := models.CourseAuthor{}
 				ca.SetID(courseAuthor.GetID())
 				ca.FetchByID()
-				Expect(ca.UserID).To(Equal(newID))
+				Expect(ca.UserID).To(Equal(user2Id))
 			})
 
 			It("should soft delete a record", func() {
