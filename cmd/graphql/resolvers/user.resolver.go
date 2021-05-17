@@ -60,7 +60,7 @@ func SignUp(p graphql.ResolveParams) (interface{}, error) {
 		Email:        p.Args["email"].(string),
 		PasswordSalt: passwordSalt,
 		PasswordHash: passwordHash,
-		TimeZone:     timeZone,
+		TimeZone:     timeZone.String(),
 	}
 	usr.Create()
 
